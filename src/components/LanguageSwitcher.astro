@@ -7,8 +7,8 @@ const { locale, pathname } = Astro.props;
 ---
 <nav class="language-switcher" aria-label="Language / Sprache / Langue">
   {locales.map((target) => (
-    <a href={switchLocalePath(pathname, target)} lang={target} hreflang={target} aria-current={target === locale ? 'true' : undefined} aria-label={copy[target].languageName}>
-      {target}
+    <a href={switchLocalePath(pathname, target)} lang={target} hreflang={target} aria-current={target === locale ? 'true' : undefined}>
+      <span>{target}</span><span class="visually-hidden"> {copy[target].languageName}</span>
     </a>
   ))}
 </nav>
