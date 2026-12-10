@@ -44,7 +44,7 @@ The image workflow passes non-secret public configuration as Docker build argume
 | `SUPPORT_RETENTION_DAYS`            | `180`                                                            | Deletion period for completed support requests                     |
 | `CONTACT_RATE_LIMIT_WINDOW_MINUTES` | `15`                                                             | Maximum lifetime of the in-memory salted rate-limit key            |
 | `ANALYTICS_RETENTION_DAYS`          | `180`                                                            | Must match Umami deletion policy                                   |
-| `PRIVACY_NOTICE_DATE`               | `27 August 2026`                                                 | Date displayed in the privacy notice                               |
+| `PRIVACY_NOTICE_DATE`               | `10 December 2026`                                               | Date displayed in the privacy notice                               |
 | `ENABLE_ARTIFACT_ATTESTATION`       | `false`                                                          | Set only when a private repository supports GitHub attestations    |
 
 These values are public in the generated website and must not contain secrets. Enter addresses and other build arguments as single-line values (for example, comma-separated) so the Docker build-argument list remains valid.
