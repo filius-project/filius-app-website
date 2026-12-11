@@ -24,6 +24,7 @@ const news = defineCollection({
     readingMinutes: z.number().int().positive(),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
+    poll: z.enum(["redesign-2026"]).optional(),
   }),
 });
 

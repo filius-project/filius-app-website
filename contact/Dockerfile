@@ -5,7 +5,10 @@ WORKDIR /app
 
 COPY package.json package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm npm ci --omit=dev
-COPY server.mjs ./
+COPY server.mjs poll.mjs ./
+
+RUN mkdir -p /data && chown node:node /data
+VOLUME ["/data"]
 
 USER node
 EXPOSE 3000

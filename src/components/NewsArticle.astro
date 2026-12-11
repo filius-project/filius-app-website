@@ -1,6 +1,7 @@
 ---
 import type { Locale } from "../config";
 import { localizedPath } from "../config";
+import ReaderPoll from "./ReaderPoll.astro";
 import {
   formatNewsDate,
   newsCopy,
@@ -70,6 +71,7 @@ const c = newsCopy[locale];
     <div class="news-article__body prose">
       <slot />
     </div>
+    {post.data.poll && <ReaderPoll locale={locale} poll={post.data.poll} />}
     <ul class="article-topics" aria-label={c.topics}>
       {post.data.topics.map((topic) => <li>{topic}</li>)}
     </ul>
@@ -295,6 +297,25 @@ const c = newsCopy[locale];
     background: var(--canvas);
     font-family: var(--font-display);
     font-size: 1.2rem;
+    font-weight: 650;
+  }
+  .news-article__body :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 2.5rem 0 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+  }
+  .news-article__body :global(p:has(> img)) {
+    margin-bottom: 0;
+  }
+  .news-article__body :global(p:has(> img) + p > em:only-child) {
+    display: block;
+    color: var(--slate);
+    font-size: 0.92rem;
+    font-style: normal;
     font-weight: 650;
   }
   .news-article__body :global(code) {
