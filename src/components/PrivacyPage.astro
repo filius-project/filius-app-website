@@ -21,7 +21,7 @@ const copy = {
     eyebrow: "Datenschutz & Einwilligung",
     title: "Datenschutzerklärung",
     intro:
-      "Informationen zur Verarbeitung personenbezogener Daten beim Besuch von filius.app, bei optionaler Reichweitenmessung und bei Supportanfragen.",
+      "Informationen zur Verarbeitung personenbezogener Daten beim Besuch von filius.app, bei optionaler Reichweitenmessung, bei Supportanfragen und bei Nutzung der App.",
     incomplete:
       "Erforderliche Infrastrukturangaben fehlen in der veröffentlichten Konfiguration. Build-Konfiguration und tatsächlicher Betrieb müssen übereinstimmen.",
     controller: "1. Verantwortlicher",
@@ -56,19 +56,24 @@ const copy = {
     mailboxProvider: `Der Maildienst und das Support-Postfach werden vom konfigurierten Mailbox-Anbieter bereitgestellt. Die für das aktive Konto geltenden Vertrags- und Datenschutzunterlagen werden in den Verarbeitungsunterlagen des Verantwortlichen geführt. Die operative Löschfrist für abgeschlossene Supportanfragen beträgt ${site.legal.supportRetentionDays} Tage, vorbehaltlich gesetzlicher Aufbewahrungs- und Nachweispflichten.`,
     workspaceGmail:
       "Das Ziel ist ein Google-Workspace-Postfach. Google verarbeitet die Supportnachrichten insoweit nach dem Google Workspace Cloud Data Processing Addendum als Auftragsverarbeiter; die tatsächlich akzeptierte Vertragsversion und die gewählten Datenregionen müssen dokumentiert werden.",
-    recipients: "6. Empfänger und Drittlandübermittlungen",
+    app: "6. App „Filius on iPad“",
+    appBody:
+      "Die App „Filius on iPad“ erhebt keine personenbezogenen Daten und übermittelt keine Daten an den Anbieter oder an Dritte. Sie enthält keine Werbung, keine Analyse- oder Tracking-Software und kein Benutzerkonto. Projekte, die automatische Sicherung und die Spracheinstellung werden ausschließlich lokal auf dem iPad im App-Speicher abgelegt. Dateien, die Sie importieren oder exportieren (z. B. .fls-Projekte, PDF- und PNG-Dokumentation, Berichte), werden nur an den von Ihnen gewählten Ort übertragen. Alle Netzwerke, Webserver und E-Mail-Konten in der Simulation sind simuliert; die App verbindet sich dafür nicht mit dem Internet.",
+    appApple:
+      "Wenn Sie in iPadOS das Teilen von Analysedaten mit App-Entwicklern aktiviert haben, stellt Apple dem Anbieter anonymisierte Absturz- und Nutzungsberichte über App Store Connect bereit. Verantwortlich für diese Verarbeitung ist Apple. Durch Löschen der App werden alle Daten im App-Speicher entfernt. Exportierte Projekte und Berichte, die Sie an anderer Stelle gespeichert haben (z. B. in der Dateien-App), bleiben erhalten und müssen dort separat gelöscht werden.",
+    recipients: "7. Empfänger und Drittlandübermittlungen",
     recipientsBody: `Auftragsverarbeiter für Besucherzugriffe und den eigenen Kontakt-Dienst sind Oracle Cloud Infrastructure für das Hosting und Cloudflare für Reverse-Proxy-, DNS- und Sicherheitsleistungen. Die selbst gehostete Reichweitenmessung läuft auf der Oracle-Infrastruktur und fügt keinen weiteren externen Analysedienst hinzu. ${site.legal.emailProviderName || missing} verarbeitet Supportnachrichten als Mailbox-Anbieter. Die jeweils geltenden Vereinbarungen, Aufbewahrungsfristen und Übermittlungsmechanismen werden mit der tatsächlich genutzten Vertragsversion im Verzeichnis der Verarbeitungstätigkeiten geführt.`,
-    rights: "7. Rechte betroffener Personen",
+    rights: "8. Rechte betroffener Personen",
     rightsBody:
       "Betroffene Personen haben – abhängig von den gesetzlichen Voraussetzungen – Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch. Eine Einwilligung kann jederzeit für die Zukunft widerrufen werden. Außerdem besteht ein Beschwerderecht bei einer Datenschutzaufsichtsbehörde, insbesondere am gewöhnlichen Aufenthaltsort, Arbeitsplatz oder Ort des mutmaßlichen Verstoßes.",
-    security: "8. Sicherheit und Aktualisierung",
+    security: "9. Sicherheit und Aktualisierung",
     securityBody: `Die Website wird verschlüsselt über HTTPS bereitgestellt. Technische und organisatorische Maßnahmen werden dem Risiko entsprechend gepflegt. Stand dieser Erklärung: ${site.legal.privacyNoticeDate}. Änderungen an Hosting, Analytics, Kontaktwegen oder App-Store-Verfügbarkeit werden vor dem jeweiligen Einsatz in dieser Erklärung berücksichtigt.`,
   },
   en: {
     eyebrow: "Privacy and consent",
     title: "Privacy notice",
     intro:
-      "Information about personal-data processing when visiting filius.app, enabling optional audience measurement, or contacting support.",
+      "Information about personal-data processing when visiting filius.app, enabling optional audience measurement, contacting support, or using the app.",
     incomplete:
       "Required infrastructure details are missing from the published configuration. The build configuration and actual operation must match.",
     controller: "1. Controller",
@@ -103,19 +108,24 @@ const copy = {
     mailboxProvider: `The mail service and support mailbox are provided by the configured mailbox provider. The contractual and privacy documents applicable to the active account are retained in the controller’s processing records. The operational deletion period for completed support requests is ${site.legal.supportRetentionDays} days, subject to statutory retention and evidential duties.`,
     workspaceGmail:
       "The destination is a Google Workspace mailbox. Google processes support messages as a processor under the Google Workspace Cloud Data Processing Addendum; the accepted contract version and selected data regions must be recorded.",
-    recipients: "6. Recipients and international transfers",
+    app: "6. The “Filius on iPad” app",
+    appBody:
+      "The “Filius on iPad” app does not collect personal data and does not send any data to the provider or to third parties. It contains no advertising, no analytics or tracking software, and no user account. Projects, the automatic backup, and the language setting are stored only locally on the iPad in the app’s storage. Files that you import or export (for example .fls projects, PDF and PNG documentation, reports) are transferred only to the location you choose. All networks, web servers, and email accounts in the simulation are simulated; the app does not connect to the internet for them.",
+    appApple:
+      "If you have enabled sharing analytics with app developers in iPadOS, Apple provides the provider with anonymised crash and usage reports through App Store Connect. Apple is responsible for that processing. Deleting the app removes all data in the app’s storage. Exported projects and reports that you saved elsewhere (for example in the Files app) remain and must be deleted there separately.",
+    recipients: "7. Recipients and international transfers",
     recipientsBody: `The processors for visitor requests and the first-party contact service are Oracle Cloud Infrastructure for hosting and Cloudflare for reverse-proxy, DNS, and security services. The self-hosted audience measurement runs on Oracle infrastructure and does not add another external analytics provider. ${site.legal.emailProviderName || missing} processes support messages as the mailbox provider. The applicable agreements, retention periods, and transfer mechanisms are retained with the contract versions actually in use in the controller’s processing records.`,
-    rights: "7. Data-subject rights",
+    rights: "8. Data-subject rights",
     rightsBody:
       "Subject to the statutory conditions, individuals have rights of access, rectification, erasure, restriction, portability, and objection. Consent can be withdrawn at any time for the future. A complaint can also be made to a data-protection supervisory authority, particularly at the person’s habitual residence, workplace, or the place of the alleged infringement.",
-    security: "8. Security and updates",
+    security: "9. Security and updates",
     securityBody: `The website is delivered over encrypted HTTPS. Technical and organisational safeguards are maintained according to risk. Notice date: ${site.legal.privacyNoticeDate}. Changes to hosting, analytics, contact channels, or App Store availability will be reflected here before they are used.`,
   },
   fr: {
     eyebrow: "Confidentialité et consentement",
     title: "Politique de confidentialité",
     intro:
-      "Informations sur le traitement des données lors de la visite de filius.app, de la mesure d’audience facultative ou d’une demande d’assistance.",
+      "Informations sur le traitement des données lors de la visite de filius.app, de la mesure d’audience facultative, d’une demande d’assistance ou de l’utilisation de l’app.",
     incomplete:
       "Des informations d’infrastructure requises manquent dans la configuration publiée. La configuration de compilation doit correspondre au fonctionnement réel.",
     controller: "1. Responsable du traitement",
@@ -149,12 +159,17 @@ const copy = {
     mailboxProvider: `Le service de messagerie et la boîte d’assistance sont fournis par le fournisseur de boîte configuré. Les documents contractuels et de confidentialité applicables au compte actif sont conservés dans le registre des traitements du responsable. Le délai opérationnel de suppression des demandes closes est de ${site.legal.supportRetentionDays} jours, sous réserve des obligations légales de conservation et de preuve.`,
     workspaceGmail:
       "La destination est une boîte Google Workspace. Google traite alors les messages de support comme sous-traitant sur la base du Google Workspace Cloud Data Processing Addendum ; la version acceptée et les régions choisies doivent être consignées.",
-    recipients: "6. Destinataires et transferts internationaux",
+    app: "6. L’app « Filius on iPad »",
+    appBody:
+      "L’app « Filius on iPad » ne collecte aucune donnée personnelle et ne transmet aucune donnée au fournisseur ni à des tiers. Elle ne contient ni publicité, ni logiciel d’analyse ou de pistage, ni compte utilisateur. Les projets, la sauvegarde automatique et le réglage de langue sont enregistrés uniquement en local sur l’iPad, dans l’espace de l’app. Les fichiers que vous importez ou exportez (par exemple projets .fls, documentation PDF et PNG, rapports) sont transférés uniquement vers l’emplacement que vous choisissez. Les réseaux, serveurs web et comptes e-mail de la simulation sont simulés ; l’app ne se connecte pas à Internet pour cela.",
+    appApple:
+      "Si vous avez activé dans iPadOS le partage des données d’analyse avec les développeurs, Apple fournit au fournisseur des rapports anonymisés de plantage et d’utilisation via App Store Connect. Apple est responsable de ce traitement. La suppression de l’app efface toutes les données de l’espace de l’app. Les projets et rapports exportés ailleurs (par exemple dans l’app Fichiers) sont conservés et doivent y être supprimés séparément.",
+    recipients: "7. Destinataires et transferts internationaux",
     recipientsBody: `Les sous-traitants des accès visiteurs et du service de contact interne sont Oracle Cloud Infrastructure pour l’hébergement et Cloudflare pour le proxy inverse, le DNS et la sécurité. La mesure d’audience auto-hébergée fonctionne sur l’infrastructure Oracle et n’ajoute pas d’autre prestataire d’analyse externe. ${site.legal.emailProviderName || missing} traite les messages d’assistance comme fournisseur de la boîte. Les accords, durées de conservation et mécanismes de transfert applicables sont conservés avec les versions contractuelles effectivement utilisées dans le registre des traitements du responsable.`,
-    rights: "7. Droits des personnes",
+    rights: "8. Droits des personnes",
     rightsBody:
       "Sous réserve des conditions légales, les personnes disposent des droits d’accès, rectification, effacement, limitation, portabilité et opposition. Le consentement peut être retiré à tout moment pour l’avenir. Une réclamation peut être adressée à une autorité de contrôle, notamment au lieu de résidence habituelle, de travail ou de l’infraction présumée.",
-    security: "8. Sécurité et mises à jour",
+    security: "9. Sécurité et mises à jour",
     securityBody: `Le site est fourni via HTTPS chiffré. Les mesures techniques et organisationnelles sont entretenues selon le risque. Date de la politique : ${site.legal.privacyNoticeDate}. Toute modification de l’hébergement, de l’analyse, du contact ou de l’App Store sera intégrée avant utilisation.`,
   },
 }[locale];
@@ -254,6 +269,11 @@ const copy = {
               : copy.workspaceGmail
         }
       </p>
+    </section>
+    <section>
+      <h2>{copy.app}</h2>
+      <p>{copy.appBody}</p>
+      <p>{copy.appApple}</p>
     </section>
     <section><h2>{copy.recipients}</h2><p>{copy.recipientsBody}</p></section>
     <section><h2>{copy.rights}</h2><p>{copy.rightsBody}</p></section>

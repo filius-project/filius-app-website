@@ -100,7 +100,10 @@ export const site = {
       15,
     ),
     analyticsRetentionDays: envDays("PUBLIC_ANALYTICS_RETENTION_DAYS", 180),
-    privacyNoticeDate: envText("PUBLIC_PRIVACY_NOTICE_DATE", "27 August 2026"),
+    privacyNoticeDate: envText(
+      "PUBLIC_PRIVACY_NOTICE_DATE",
+      "10 December 2026",
+    ),
   },
   analytics: {
     enabled: analyticsAllowedUrl && Boolean(analyticsWebsiteId),
