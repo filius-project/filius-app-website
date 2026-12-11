@@ -193,6 +193,9 @@ jobs:
           sbom: true
       - name: Attest published image when supported
         if: github.event.repository.visibility == 'public' || vars.ENABLE_ARTIFACT_ATTESTATION == 'true'
+        # The image is already pushed at this point. A Sigstore/Rekor outage
+        # should leave a warning, not fail the deploy run.
+        continue-on-error: true
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
         with:
           subject-name: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
@@ -200,6 +203,9 @@ jobs:
           push-to-registry: true
       - name: Attest published contact image when supported
         if: github.event.repository.visibility == 'public' || vars.ENABLE_ARTIFACT_ATTESTATION == 'true'
+        # The image is already pushed at this point. A Sigstore/Rekor outage
+        # should leave a warning, not fail the deploy run.
+        continue-on-error: true
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
         with:
           subject-name: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-contact
