@@ -22,7 +22,7 @@ Filius on iPad ist mit einem klaren Ziel entstanden: Was im Unterricht mit dem J
 
 Gleichzeitig ist ein iPad kein Schul-PC mit Maus. Es wird mit dem Finger bedient, oft im Stehen am Tisch, manchmal im Hochformat neben einem Arbeitsblatt. Und Lernende vergleichen jede App unbewusst mit den Apps, die sie jeden Tag benutzen. Eine Oberfläche, die sich fremd anfühlt, kostet Aufmerksamkeit, die eigentlich dem Netzwerk gehören sollte.
 
-![Die heutige Oberfläche von Filius on iPad 1.0 im Entwurfsmodus mit einem kleinen Netz aus zwei Notebooks, zwei Switches, einem Vermittlungsrechner und einem DNS-Server: Werkzeugleiste mit Symbolen oben, fotorealistische Geräte links, Infoleiste unten.](../../../assets/news/redesign/classic-design.webp)
+![Die heutige Oberfläche von Filius on iPad 1.0 im Entwurfsmodus mit einem kleinen Netz aus zwei Notebooks, zwei Switches, einem Router und einem DNS-Server: Werkzeugleiste mit Symbolen oben, fotorealistische Geräte links, Infoleiste unten.](../../../assets/news/redesign/classic-design.webp)
 
 _Heute: Filius on iPad 1.0 im Entwurfsmodus._
 
@@ -106,7 +106,7 @@ Ein paar Entscheidungen haben wir früh festgelegt, damit sie nicht bei jedem Bi
 
 Die Bilder oben sind Entwürfe. Die ersten Bausteine laufen aber bereits in einer internen Testversion: die neue Arbeitsfläche mit Glasleisten, beschrifteten Werkzeugen und farbig umrandeten Geräten, der Inspektor für die Gerätekonfiguration und der Schalter zurück zur klassischen Ansicht. Hier dasselbe Projekt wie im Bild ganz oben, nur in der neuen Oberfläche:
 
-![Echte Testversion: dasselbe Netz mit zwei Notebooks, zwei Switches, einem Vermittlungsrechner und einem DNS-Server, jetzt mit Glasleisten oben und links und beschrifteten Werkzeugen.](../../../assets/news/redesign/testbuild-glass-design.webp)
+![Echte Testversion: dasselbe Netz mit zwei Notebooks, zwei Switches, einem Router und einem DNS-Server, jetzt mit Glasleisten oben und links und beschrifteten Werkzeugen.](../../../assets/news/redesign/testbuild-glass-design.webp)
 
 _Interne Testversion: die neue Arbeitsfläche._
 
