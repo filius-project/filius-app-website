@@ -201,21 +201,21 @@ test("the development journal is localized and labels preview content", async ({
   page,
 }) => {
   for (const [path, heading, featuredPath] of [
-    ["/news/", "Neues aus der Werkstatt.", "/news/guided-tour-first-ping/"],
+    ["/news/", "Neues aus der Werkstatt.", "/news/filius-redesign-preview/"],
     [
       "/en/news/",
       "Notes from the workshop.",
-      "/en/news/guided-tour-first-ping/",
+      "/en/news/filius-redesign-preview/",
     ],
     [
       "/fr/news/",
       "Nouvelles de l’atelier.",
-      "/fr/news/guided-tour-first-ping/",
+      "/fr/news/filius-redesign-preview/",
     ],
   ] as const) {
     await page.goto(path);
     await expect(page.getByRole("heading", { name: heading })).toBeVisible();
-    await expect(page.locator("[data-news-card]")).toHaveCount(7);
+    await expect(page.locator("[data-news-card]")).toHaveCount(8);
     await expect(page.locator("[data-news-card]").first()).toHaveAttribute(
       "href",
       featuredPath,
@@ -286,6 +286,57 @@ test("the development journal is localized and labels preview content", async ({
   await expect(
     page.locator('link[rel="alternate"][hreflang="fr"]'),
   ).toHaveAttribute("href", /\/fr\/news\/custom-java-applications-ipad\/$/);
+});
+
+test("the redesign preview shows mockups and an anonymous reader poll", async ({
+  page,
+}) => {
+  const votes: string[] = [];
+  await page.route("**/api/poll**", async (route) => {
+    const request = route.request();
+    if (request.method() === "POST") {
+      const body = new URLSearchParams(request.postData() ?? "");
+      votes.push(body.toString());
+      await route.fulfill({
+        json: {
+          ok: true,
+          poll: "redesign-2026",
+          counts: { glass: 3, classroom: 1, lens: 4, classic: 2 },
+          total: 10,
+        },
+      });
+      return;
+    }
+    await route.fulfill({ status: 404, json: { ok: false } });
+  });
+
+  await page.goto("/en/news/filius-redesign-preview/");
+  await expect(
+    page.getByRole("heading", {
+      name: "A new face for Filius: why we are rethinking the interface",
+    }),
+  ).toBeVisible();
+  await expect(page.locator(".news-article__body img")).toHaveCount(10);
+  for (const image of await page.locator(".news-article__body img").all()) {
+    expect(await image.getAttribute("alt")).toBeTruthy();
+  }
+
+  const poll = page.locator("[data-reader-poll]");
+  await expect(
+    poll.getByRole("heading", { name: "Which direction do you like best?" }),
+  ).toBeVisible();
+  await expect(poll.locator('input[name="choice"]')).toHaveCount(4);
+  await poll.getByLabel(/C · Layer lens/).check();
+  await poll.getByRole("button", { name: "Vote" }).click();
+  await expect(
+    poll.getByText("Thanks! Your vote has been counted."),
+  ).toBeVisible();
+  await expect(poll.getByText("10 votes in total")).toBeVisible();
+  await expect(poll.locator('[data-option="lens"] [data-value]')).toHaveText(
+    "40 %",
+  );
+  expect(votes).toEqual(["poll=redesign-2026&locale=en&choice=lens"]);
+  expect(await page.evaluate(() => document.cookie)).toBe("");
 });
 
 test("the contact form is data-minimizing and available in every language", async ({

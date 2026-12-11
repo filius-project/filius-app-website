@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { pathToFileURL } from "node:url";
 import nodemailer from "nodemailer";
+import { createPollStore, pollHtml, pollMessages } from "./poll.mjs";
 
 const MAX_BODY_BYTES = 16 * 1024;
 const CATEGORIES = new Set([
@@ -106,6 +107,10 @@ export function loadConfig(env = process.env) {
     rateLimitWindowMs:
       envInteger(env, "CONTACT_RATE_LIMIT_WINDOW_MINUTES", 15) * 60 * 1000,
     retentionDays: envInteger(env, "CONTACT_RETENTION_DAYS", 180),
+    pollDataFile: envText(env, "POLL_DATA_FILE", "/data/polls.json"),
+    pollRateLimitMax: envInteger(env, "POLL_RATE_LIMIT_MAX", 30),
+    pollRateLimitWindowMs:
+      envInteger(env, "POLL_RATE_LIMIT_WINDOW_MINUTES", 60) * 60 * 1000,
   };
 
   const missing = [
@@ -350,15 +355,165 @@ function mailText(submission, requestId) {
   ].join("\n");
 }
 
+function sendPollResponse(
+  request,
+  response,
+  { status, locale, payload, message, backPath, headers = {} },
+) {
+  const commonHeaders = {
+    "Cache-Control": "no-store",
+    "Content-Security-Policy":
+      "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+    "Referrer-Policy": "no-referrer",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "X-Robots-Tag": "noindex, nofollow",
+    ...headers,
+  };
+  if (request.method === "GET" || wantsJson(request)) {
+    response.writeHead(status, {
+      ...commonHeaders,
+      "Content-Type": "application/json; charset=utf-8",
+    });
+    response.end(
+      JSON.stringify(
+        payload ? { ok: true, ...payload } : { ok: false, message },
+      ),
+    );
+    return;
+  }
+  response.writeHead(status, {
+    ...commonHeaders,
+    "Content-Type": "text/html; charset=utf-8",
+  });
+  response.end(pollHtml({ locale, results: payload, message, backPath }));
+}
+
+async function handlePoll({
+  request,
+  response,
+  url,
+  config,
+  pollStore,
+  pollRateLimiter,
+  logger,
+}) {
+  if (request.method === "GET") {
+    const pollId = url.searchParams.get("poll") ?? "";
+    if (!pollStore.has(pollId)) {
+      sendPollResponse(request, response, {
+        status: 404,
+        locale: "de",
+        message: "unknown poll",
+      });
+      return;
+    }
+    sendPollResponse(request, response, {
+      status: 200,
+      locale: "de",
+      payload: pollStore.results(pollId),
+    });
+    return;
+  }
+
+  if (request.method !== "POST") {
+    response.writeHead(405, {
+      Allow: "GET, POST",
+      "Cache-Control": "no-store",
+      "Content-Type": "text/plain; charset=utf-8",
+      "X-Content-Type-Options": "nosniff",
+    });
+    response.end("method not allowed\n");
+    return;
+  }
+
+  let locale = "de";
+  let backPath = "/news/";
+  try {
+    const origin = String(request.headers.origin ?? "");
+    if (!config.allowedOrigins.has(origin)) {
+      sendPollResponse(request, response, {
+        status: 403,
+        locale,
+        message: pollMessages(locale).forbidden,
+        backPath,
+      });
+      return;
+    }
+    const contentType = String(request.headers["content-type"] ?? "");
+    const params = contentType.startsWith("application/x-www-form-urlencoded")
+      ? new URLSearchParams(await readRequestBody(request))
+      : new URLSearchParams();
+    locale = localeFrom(params.get("locale"));
+    const pollId = String(params.get("poll") ?? "");
+    const choice = String(params.get("choice") ?? "");
+    const copy = pollMessages(locale);
+    if (pollStore.has(pollId)) backPath = pollStore.path(pollId, locale);
+
+    if (!pollStore.isOption(pollId, choice)) {
+      sendPollResponse(request, response, {
+        status: 400,
+        locale,
+        message: copy.invalid,
+        backPath,
+      });
+      return;
+    }
+
+    const rateLimit = pollRateLimiter.consume(clientIdentifier(request));
+    if (!rateLimit.allowed) {
+      sendPollResponse(request, response, {
+        status: 429,
+        locale,
+        message: copy.rateLimited,
+        backPath,
+        headers: { "Retry-After": String(rateLimit.retryAfterSeconds) },
+      });
+      return;
+    }
+
+    const results = pollStore.vote(pollId, choice);
+    sendPollResponse(request, response, {
+      status: 200,
+      locale,
+      payload: results,
+      backPath,
+    });
+  } catch (error) {
+    logger.error?.(
+      JSON.stringify({
+        event: "poll_failed",
+        error: error instanceof Error ? error.name : "UnknownError",
+        code:
+          error && typeof error === "object" && "code" in error
+            ? String(error.code)
+            : undefined,
+      }),
+    );
+    sendPollResponse(request, response, {
+      status: Number(error?.statusCode) === 413 ? 413 : 503,
+      locale,
+      message: pollMessages(locale).unavailable,
+      backPath,
+    });
+  }
+}
+
 export function createContactServer({
   config,
   sendMail,
+  pollStore = createPollStore({ file: "" }),
   logger = console,
   now = Date.now,
 }) {
   const rateLimiter = createRateLimiter({
     max: config.rateLimitMax,
     windowMs: config.rateLimitWindowMs,
+    now,
+  });
+  const pollRateLimiter = createRateLimiter({
+    max: config.pollRateLimitMax ?? 30,
+    windowMs: config.pollRateLimitWindowMs ?? 60 * 60 * 1000,
     now,
   });
 
@@ -372,6 +527,19 @@ export function createContactServer({
         "X-Content-Type-Options": "nosniff",
       });
       response.end("ok\n");
+      return;
+    }
+
+    if (url.pathname === "/api/poll") {
+      await handlePoll({
+        request,
+        response,
+        url,
+        config,
+        pollStore,
+        pollRateLimiter,
+        logger,
+      });
       return;
     }
 
@@ -509,6 +677,7 @@ export function start(env = process.env) {
   const server = createContactServer({
     config,
     sendMail: (message) => transport.sendMail(message),
+    pollStore: createPollStore({ file: config.pollDataFile }),
   });
   server.listen(config.port, "0.0.0.0", () => {
     console.info(

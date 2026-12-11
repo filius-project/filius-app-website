@@ -1,0 +1,465 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+import type { Locale } from "../config";
+import glass from "../assets/news/redesign/direction-a-glass.webp";
+import classroom from "../assets/news/redesign/direction-b-classroom.webp";
+import lens from "../assets/news/redesign/direction-c-layer-lens.webp";
+import classic from "../assets/news/redesign/classic-design.webp";
+
+interface Props {
+  locale: Locale;
+  poll: "redesign-2026";
+}
+
+const { locale, poll } = Astro.props;
+
+type Option = { id: string; image: ImageMetadata };
+const options: Option[] = [
+  { id: "glass", image: glass },
+  { id: "classroom", image: classroom },
+  { id: "lens", image: lens },
+  { id: "classic", image: classic },
+];
+
+const copy = {
+  de: {
+    eyebrow: "Leserumfrage",
+    title: "Welche Richtung gefällt dir am besten?",
+    intro:
+      "Eine Stimme pro Person, anonym und ohne Cookies. Gespeichert wird nur die Gesamtzahl je Antwort.",
+    submit: "Abstimmen",
+    sending: "Wird gespeichert …",
+    results: "Bisheriges Ergebnis",
+    thanks: "Danke! Deine Stimme ist gezählt.",
+    total: (count: number) =>
+      count === 1 ? "1 Stimme insgesamt" : `${count} Stimmen insgesamt`,
+    error:
+      "Die Umfrage ist gerade nicht erreichbar. Bitte versuche es später noch einmal.",
+    rateLimited:
+      "Von deinem Anschluss kamen gerade sehr viele Stimmen. Bitte versuche es später noch einmal.",
+    choose: "Bitte wähle zuerst eine Antwort.",
+    privacy: "Mehr dazu in der Datenschutzerklärung",
+    options: {
+      glass: ["A · Glas", "Schwebende Glasleisten, ruhige Fläche"],
+      classroom: ["B · Klassenzimmer", "Karopapier, farbige Geräte, Tipps"],
+      lens: ["C · Schichtenlinse", "Netze als Zonen, Schichten L1–L7"],
+      classic: ["Klassisch", "Die heutige Oberfläche von 1.0"],
+    },
+  },
+  en: {
+    eyebrow: "Reader poll",
+    title: "Which direction do you like best?",
+    intro:
+      "One vote per person, anonymous and cookie-free. Only the total for each answer is stored.",
+    submit: "Vote",
+    sending: "Saving …",
+    results: "Results so far",
+    thanks: "Thanks! Your vote has been counted.",
+    total: (count: number) =>
+      count === 1 ? "1 vote in total" : `${count} votes in total`,
+    error: "The poll is not reachable right now. Please try again later.",
+    rateLimited:
+      "A lot of votes just came from your connection. Please try again later.",
+    choose: "Please pick an answer first.",
+    privacy: "More in the privacy policy",
+    options: {
+      glass: ["A · Glass", "Floating glass bars, a calm canvas"],
+      classroom: ["B · Classroom", "Graph paper, coloured devices, tips"],
+      lens: ["C · Layer lens", "Networks as zones, layers L1–L7"],
+      classic: ["Classic", "Today’s 1.0 interface"],
+    },
+  },
+  fr: {
+    eyebrow: "Sondage",
+    title: "Quelle direction préférez-vous ?",
+    intro:
+      "Un vote par personne, anonyme et sans cookies. Seul le total de chaque réponse est enregistré.",
+    submit: "Voter",
+    sending: "Enregistrement …",
+    results: "Résultats provisoires",
+    thanks: "Merci ! Votre vote a été compté.",
+    total: (count: number) =>
+      count === 1 ? "1 vote au total" : `${count} votes au total`,
+    error:
+      "Le sondage n’est pas joignable pour le moment. Réessayez plus tard.",
+    rateLimited:
+      "Beaucoup de votes viennent d’arriver depuis votre connexion. Réessayez plus tard.",
+    choose: "Choisissez d’abord une réponse.",
+    privacy: "Plus d’informations dans la politique de confidentialité",
+    options: {
+      glass: ["A · Verre", "Barres en verre flottantes, plan calme"],
+      classroom: [
+        "B · Salle de classe",
+        "Papier quadrillé, appareils colorés, astuces",
+      ],
+      lens: ["C · Loupe des couches", "Réseaux en zones, couches L1–L7"],
+      classic: ["Classique", "L’interface actuelle de la 1.0"],
+    },
+  },
+}[locale];
+
+const privacyHref = locale === "de" ? "/privacy/" : `/${locale}/privacy/`;
+const titleId = `poll-${poll}-title`;
+---
+
+<section
+  class="reader-poll"
+  aria-labelledby={titleId}
+  data-reader-poll
+  data-poll={poll}
+  data-total-template={copy.total(0).replace("0", "{count}")}
+  data-total-one={copy.total(1)}
+  data-sending={copy.sending}
+  data-error={copy.error}
+  data-rate-limited={copy.rateLimited}
+  data-thanks={copy.thanks}
+  data-choose={copy.choose}
+>
+  <p class="eyebrow">{copy.eyebrow}</p>
+  <h2 id={titleId}>{copy.title}</h2>
+  <p class="reader-poll__intro">{copy.intro}</p>
+
+  <form method="post" action="/api/poll" data-poll-form>
+    <input type="hidden" name="poll" value={poll} />
+    <input type="hidden" name="locale" value={locale} />
+    <fieldset>
+      <legend class="sr-only">{copy.title}</legend>
+      <div class="reader-poll__options">
+        {
+          options.map((option) => {
+            const [label, hint] =
+              copy.options[option.id as keyof typeof copy.options];
+            return (
+              <label class="reader-poll__option">
+                <input
+                  type="radio"
+                  name="choice"
+                  value={option.id}
+                  required
+                />
+                <Image
+                  src={option.image}
+                  alt=""
+                  widths={[360, 720]}
+                  sizes="(max-width: 44rem) 90vw, 22rem"
+                  loading="lazy"
+                />
+                <span class="reader-poll__label">{label}</span>
+                <span class="reader-poll__hint">{hint}</span>
+              </label>
+            );
+          })
+        }
+      </div>
+    </fieldset>
+    <button type="submit" class="reader-poll__submit" data-poll-submit
+      >{copy.submit}</button
+    >
+  </form>
+
+  <div class="reader-poll__results" data-poll-results hidden>
+    <h3>{copy.results}</h3>
+    <ul>
+      {
+        options.map((option) => (
+          <li data-option={option.id}>
+            <span class="reader-poll__result-label">
+              {copy.options[option.id as keyof typeof copy.options][0]}
+            </span>
+            <span class="reader-poll__result-value" data-value>
+              0 %
+            </span>
+            <span class="reader-poll__bar" aria-hidden="true">
+              <i data-bar />
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="reader-poll__total" data-poll-total></p>
+  </div>
+
+  <p class="reader-poll__status" data-poll-status role="status"></p>
+  <p class="reader-poll__privacy">
+    <a href={privacyHref}>{copy.privacy}</a>
+  </p>
+</section>
+
+<script>
+  type Results = {
+    ok: boolean;
+    counts: Record<string, number>;
+    total: number;
+    message?: string;
+  };
+
+  for (const root of document.querySelectorAll<HTMLElement>(
+    "[data-reader-poll]",
+  )) {
+    const poll = root.dataset.poll ?? "";
+    const storageKey = `filius-poll:${poll}`;
+    const form = root.querySelector<HTMLFormElement>("[data-poll-form]");
+    const submit = root.querySelector<HTMLButtonElement>("[data-poll-submit]");
+    const resultsBox = root.querySelector<HTMLElement>("[data-poll-results]");
+    const status = root.querySelector<HTMLElement>("[data-poll-status]");
+    const totalLine = root.querySelector<HTMLElement>("[data-poll-total]");
+    if (!form || !submit || !resultsBox || !status || !totalLine) continue;
+
+    const say = (text: string) => {
+      status.textContent = text;
+    };
+
+    const showResults = (results: Results, chosen: string | null) => {
+      for (const row of resultsBox.querySelectorAll<HTMLElement>(
+        "li[data-option]",
+      )) {
+        const option = row.dataset.option ?? "";
+        const count = results.counts[option] ?? 0;
+        const share = results.total
+          ? Math.round((count / results.total) * 100)
+          : 0;
+        const value = row.querySelector<HTMLElement>("[data-value]");
+        const bar = row.querySelector<HTMLElement>("[data-bar]");
+        if (value) value.textContent = `${share} %`;
+        if (bar) bar.style.width = `${share}%`;
+        row.classList.toggle("is-chosen", option === chosen);
+      }
+      totalLine.textContent =
+        results.total === 1
+          ? (root.dataset.totalOne ?? "1")
+          : (root.dataset.totalTemplate ?? "{count}").replace(
+              "{count}",
+              String(results.total),
+            );
+      form.hidden = true;
+      resultsBox.hidden = false;
+    };
+
+    let stored: string | null = null;
+    try {
+      stored = localStorage.getItem(storageKey);
+    } catch {
+      stored = null;
+    }
+
+    if (stored) {
+      fetch(`/api/poll?poll=${encodeURIComponent(poll)}`, {
+        headers: { Accept: "application/json" },
+      })
+        .then((response) => (response.ok ? response.json() : null))
+        .then((results: Results | null) => {
+          if (results?.ok) showResults(results, stored);
+        })
+        .catch(() => {});
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const choice = String(data.get("choice") ?? "");
+      if (!choice) {
+        say(root.dataset.choose ?? "");
+        return;
+      }
+      submit.disabled = true;
+      say(root.dataset.sending ?? "");
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          headers: {
+            Accept: "application/json",
+            "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+          },
+          body: new URLSearchParams(
+            [...data.entries()].map(([key, value]) => [key, String(value)]),
+          ),
+        });
+        if (response.status === 429) {
+          say(root.dataset.rateLimited ?? "");
+          return;
+        }
+        const results = (await response.json()) as Results;
+        if (!response.ok || !results.ok) throw new Error("vote failed");
+        try {
+          localStorage.setItem(storageKey, choice);
+        } catch {
+          // Private mode: the vote still counts, it just isn't remembered.
+        }
+        showResults(results, choice);
+        say(root.dataset.thanks ?? "");
+      } catch {
+        say(root.dataset.error ?? "");
+      } finally {
+        submit.disabled = false;
+      }
+    });
+  }
+</script>
+
+<style>
+  .reader-poll {
+    margin-top: 4rem;
+    padding: clamp(1.4rem, 4vw, 2.5rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--paper-strong);
+    box-shadow: var(--shadow-card);
+  }
+  .reader-poll h2 {
+    margin: 0.4rem 0 0.6rem;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+  }
+  .reader-poll__intro {
+    margin: 0 0 1.75rem;
+    color: var(--slate);
+  }
+  .reader-poll fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .reader-poll__options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+  .reader-poll__option {
+    position: relative;
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.6rem 0.6rem 0.9rem;
+    border: 2px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--canvas);
+    cursor: pointer;
+    transition:
+      border-color 150ms ease,
+      transform 150ms ease;
+  }
+  .reader-poll__option:hover {
+    transform: translateY(-2px);
+  }
+  .reader-poll__option:has(input:checked) {
+    border-color: var(--red-500);
+    background: #fff4f4;
+  }
+  .reader-poll__option:has(input:focus-visible) {
+    outline: 3px solid var(--blue);
+    outline-offset: 3px;
+  }
+  .reader-poll__option input {
+    position: absolute;
+    top: 1.1rem;
+    left: 1.1rem;
+    width: 1.35rem;
+    height: 1.35rem;
+    accent-color: var(--red-500);
+  }
+  .reader-poll__option img {
+    width: 100%;
+    height: auto;
+    border-radius: calc(var(--radius-md) - 0.4rem);
+    margin-bottom: 0.4rem;
+  }
+  .reader-poll__label {
+    padding-inline: 0.3rem;
+    color: var(--navy-900);
+    font-weight: 800;
+  }
+  .reader-poll__hint {
+    padding-inline: 0.3rem;
+    color: var(--slate);
+    font-size: 0.92rem;
+    line-height: 1.35;
+  }
+  .reader-poll__submit {
+    margin-top: 1.4rem;
+    min-height: 3rem;
+    padding: 0.7rem 1.6rem;
+    border: 0;
+    border-radius: 999px;
+    color: white;
+    background: var(--navy-900);
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .reader-poll__submit:disabled {
+    opacity: 0.6;
+  }
+  .reader-poll__results h3 {
+    margin: 0 0 1rem;
+    font-size: 1.35rem;
+  }
+  .reader-poll__results ul {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .reader-poll__results li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.35rem 1rem;
+    color: var(--navy-900);
+    font-weight: 700;
+  }
+  .reader-poll__results li.is-chosen .reader-poll__result-label::after {
+    content: " ✓";
+    color: var(--red-600);
+  }
+  .reader-poll__bar {
+    grid-column: 1 / -1;
+    height: 0.7rem;
+    border-radius: 999px;
+    background: var(--canvas);
+    overflow: hidden;
+  }
+  .reader-poll__bar i {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--red-500), var(--red-400));
+    transition: width 400ms ease;
+  }
+  .reader-poll__total {
+    margin: 1rem 0 0;
+    color: var(--slate);
+  }
+  .reader-poll__status {
+    min-height: 1.5rem;
+    margin: 1rem 0 0;
+    color: var(--navy-800);
+    font-weight: 700;
+  }
+  .reader-poll__privacy {
+    margin: 0.5rem 0 0;
+    font-size: 0.9rem;
+  }
+  .reader-poll__privacy a {
+    color: var(--slate);
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  @media (max-width: 44rem) {
+    .reader-poll__options {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reader-poll__option,
+    .reader-poll__bar i {
+      transition: none;
+    }
+  }
+</style>

@@ -117,6 +117,10 @@ docker compose -f compose.yaml -f compose.smtp-secret.yaml up -d --force-recreat
 
 Avoid non-quiet `docker compose config` on a shared terminal or in CI logs after setting a direct password: the rendered Compose configuration includes environment values. The contact service refuses to start when the SMTP host, username, password (or password file), or sender address is missing. A bad mailbox password instead appears as a failed contact request and is recorded in the contact-service log by error type/code only.
 
+## Reader polls
+
+News posts can embed an anonymous reader poll (frontmatter `poll:`). Votes go to `POST /api/poll` on the same contact service; `GET /api/poll?poll=<id>` returns the totals. The service stores only the running total per answer in `/data/polls.json` on the named volume `filius-poll-data` (no IP, timestamp, or per-vote record). Known polls and their answers are defined in `contact/poll.mjs`. `POLL_RATE_LIMIT_MAX` (default 30) and `POLL_RATE_LIMIT_WINDOW_MINUTES` (default 60) limit votes per connection; keep the window in step with the privacy notice, which states 60 minutes. Schools often share one public IP, so keep the limit generous. To reset a poll, stop `filius-contact`, edit or delete the file on the volume, and start it again.
+
 ## Configure Nginx Proxy Manager
 
 Create a Proxy Host:
