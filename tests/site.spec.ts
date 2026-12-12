@@ -23,6 +23,9 @@ const marketingPages = [
   "/news/guided-tour-first-ping/",
   "/en/news/guided-tour-first-ping/",
   "/fr/news/guided-tour-first-ping/",
+  "/news/filius-2-0-interface/",
+  "/en/news/filius-2-0-interface/",
+  "/fr/news/filius-2-0-interface/",
   "/en/support/",
   "/fr/support/",
 ];
@@ -201,21 +204,13 @@ test("the development journal is localized and labels preview content", async ({
   page,
 }) => {
   for (const [path, heading, featuredPath] of [
-    ["/news/", "Neues aus der Werkstatt.", "/news/filius-redesign-preview/"],
-    [
-      "/en/news/",
-      "Notes from the workshop.",
-      "/en/news/filius-redesign-preview/",
-    ],
-    [
-      "/fr/news/",
-      "Nouvelles de l’atelier.",
-      "/fr/news/filius-redesign-preview/",
-    ],
+    ["/news/", "Neues aus der Werkstatt.", "/news/filius-2-0-interface/"],
+    ["/en/news/", "Notes from the workshop.", "/en/news/filius-2-0-interface/"],
+    ["/fr/news/", "Nouvelles de l’atelier.", "/fr/news/filius-2-0-interface/"],
   ] as const) {
     await page.goto(path);
     await expect(page.getByRole("heading", { name: heading })).toBeVisible();
-    await expect(page.locator("[data-news-card]")).toHaveCount(8);
+    await expect(page.locator("[data-news-card]")).toHaveCount(9);
     await expect(page.locator("[data-news-card]").first()).toHaveAttribute(
       "href",
       featuredPath,
