@@ -15,7 +15,7 @@ readingMinutes: 5
 featured: true
 ---
 
-The new interface for Filius on iPad is built. In the [design preview](/en/news/filius-redesign-preview/) we showed three directions and the one we chose. It is version 2.0, and it will follow the first App Store release. Everything below comes from the real app, with real projects and real simulated packets, not from mockups.
+The new interface for Filius on iPad is built. In the [design preview](/en/news/filius-redesign-preview/) we showed three directions and the one we chose. It is version 2.0, and it is the version Filius on iPad will launch with on the App Store. Everything below comes from the real app, with real projects and real simulated packets, not from mockups.
 
 ## Labels on every button
 
@@ -66,4 +66,4 @@ Many worksheets show the 1.0 interface. So the classic layout stays: turn it on 
 
 ## What happens next
 
-Version 2.0 will come after the first App Store release. Before then it needs a test on older school iPads. Details may still change until then.
+Version 2.0 will be the first App Store release. Before then it needs a test on older school iPads. Details may still change until then.

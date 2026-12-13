@@ -15,7 +15,7 @@ readingMinutes: 5
 featured: true
 ---
 
-Die neue Oberfläche für Filius on iPad ist fertig gebaut. In der [Design-Vorschau](/news/filius-redesign-preview/) haben wir drei Richtungen gezeigt und die, für die wir uns entschieden haben. Sie erscheint als Version 2.0 nach der ersten Veröffentlichung im App Store. Alles auf dieser Seite stammt aus der echten App, mit echten Projekten und echten simulierten Paketen, nicht aus Entwürfen.
+Die neue Oberfläche für Filius on iPad ist fertig gebaut. In der [Design-Vorschau](/news/filius-redesign-preview/) haben wir drei Richtungen gezeigt und die, für die wir uns entschieden haben. Sie erscheint als Version 2.0, und mit ihr startet Filius on iPad im App Store. Alles auf dieser Seite stammt aus der echten App, mit echten Projekten und echten simulierten Paketen, nicht aus Entwürfen.
 
 ## Jeder Knopf ist beschriftet
 
@@ -66,4 +66,4 @@ Viele Arbeitsblätter zeigen die Oberfläche von 1.0. Deshalb bleibt die klassis
 
 ## Wie es weitergeht
 
-Version 2.0 erscheint nach der ersten Veröffentlichung im App Store. Vorher wird sie noch auf älteren Schul-iPads getestet. Bis dahin können sich Details noch ändern.
+Version 2.0 wird die erste Veröffentlichung im App Store. Vorher wird sie noch auf älteren Schul-iPads getestet. Bis dahin können sich Details noch ändern.
