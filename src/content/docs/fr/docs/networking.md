@@ -21,7 +21,7 @@ ARP associe une adresse IPv4 locale à une adresse matérielle. Un échange ARP 
 - Cible dans un autre sous-réseau : ARP recherche la passerelle.
 - Masque incorrect : l’émetteur peut chercher la cible localement à tort ou l’envoyer inutilement à une passerelle.
 
-CMD propose `arp` et `arpsend` pour le diagnostic et les expériences contrôlées.
+La ligne de commande propose `arp` et `arpsend` pour le diagnostic et les expériences contrôlées.
 
 ## IPv4 et ICMP
 
@@ -56,7 +56,7 @@ DNS utilise le port UDP `53` et ne se limite pas à une simple table de noms :
 
 Un résolveur récursif peut transmettre les requêtes à un serveur configuré ou suivre les délégations `NS` jusqu’au serveur faisant autorité. Les adresses complémentaires fournies avec la délégation (« glue records ») rendent le serveur de noms suivant accessible sans créer une nouvelle recherche circulaire. Les réponses réussies sont mises en cache selon leur TTL.
 
-**À observer :** Placez des serveurs DNS racine, de zone et cible dans des réseaux distincts. Dans l’application Serveur DNS, choisissez le type de recherche `A`, `MX` ou `NS`, répétez une recherche pour observer le cache, puis interrompez une route afin de comparer une réponse en cache avec une nouvelle récursion. Utilisez les commandes CMD `host` ou `nslookup` pour tester la résolution normale d’un nom vers une adresse, indépendamment des applications web ou e-mail.
+**À observer :** Placez des serveurs DNS racine, de zone et cible dans des réseaux distincts. Dans l’application Serveur DNS, choisissez le type de recherche `A`, `MX` ou `NS`, répétez une recherche pour observer le cache, puis interrompez une route afin de comparer une réponse en cache avec une nouvelle récursion. Utilisez les commandes `host` ou `nslookup` de la ligne de commande pour tester la résolution normale d’un nom vers une adresse, indépendamment des applications web ou e-mail.
 
 ## Pare-feu
 
@@ -70,7 +70,7 @@ La passerelle sépare LAN et WAN. NAT peut associer les émetteurs internes à u
 
 Les routeurs et passerelles peuvent publier leur configuration simulée sous forme d’une administration HTTP à l’adresse `/admin`. Un autre ordinateur virtuel peut ainsi consulter et modifier le routage, DHCP, NAT, les redirections de ports et le pare-feu pendant l’expérience.
 
-1. Ouvrez le routeur ou la passerelle en mode action.
+1. Ouvrez le routeur ou la passerelle en mode Simuler.
 2. Activez **Autoriser l’administration web**, choisissez un port de `1` à `65535` et ajoutez au moins un réseau source IPv4 autorisé avec son masque.
 3. Enregistrez la politique et démarrez l’administration.
 4. Sur un client autorisé, ouvrez `http://<adresse-du-routeur>:<port>/admin` dans le navigateur.
@@ -82,10 +82,11 @@ Un service activé sans réseau source autorisé refuse tout accès. Les modific
 
 Utilisez ensemble :
 
-- CMD (`ipconfig`, `arp`, `route`, `netstat`, `tcpdump`),
+- la ligne de commande (`ipconfig`, `arp`, `route`, `netstat`, `tcpdump`),
 - interfaces et tables de routage,
 - état des services et journaux applicatifs,
-- inspection des paquets par couche,
+- le panneau Échanges de données avec les paquets en enveloppes imbriquées,
+- la loupe des couches sur la zone de travail,
 - états NAT, DHCP et DNS.
 
 :::note

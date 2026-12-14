@@ -1,15 +1,18 @@
 ---
 import { Image } from 'astro:assets';
 import appIcon from '../assets/brand/filiuspad-icon.png';
-import screenshot from '../assets/screenshots/runtime-device.png';
+import deHero from '../assets/screenshots/v2/de-hero.jpg';
+import enHero from '../assets/screenshots/v2/en-hero.jpg';
+import frHero from '../assets/screenshots/v2/fr-hero.jpg';
 import type { Locale } from '../config';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
+const screenshot = { de: deHero, en: enHero, fr: frHero }[locale];
 const alt = locale === 'de'
-  ? 'Filius on iPad auf einem iPad mit geöffnetem virtuellen Rechner und Kommandozeilen-Anwendung'
+  ? 'Filius on iPad 2.0 auf einem iPad: ein Netzwerk im Modus „Entwurf“ mit eingeschalteter IP-Lupe'
   : locale === 'fr'
-    ? 'Filius on iPad sur un iPad avec un ordinateur virtuel et l’application de ligne de commande'
-    : 'Filius on iPad on an iPad with a virtual computer and command-line application open';
+    ? 'Filius on iPad 2.0 sur un iPad : un réseau en mode Conception avec la loupe IP activée'
+    : 'Filius on iPad 2.0 on an iPad: a network in Design mode with the IP lens turned on';
 ---
 <div class="hero-visual" aria-label={alt} role="img">
   <div class="signal-grid" aria-hidden="true"></div>
@@ -31,7 +34,7 @@ const alt = locale === 'de'
   .hero-visual { position: relative; min-height: clamp(29rem, 62vw, 43rem); isolation: isolate; }
   .signal-grid { position: absolute; inset: 4% 2% 2% 8%; border-radius: 3rem; background-image: linear-gradient(rgb(255 255 255 / .055) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / .055) 1px, transparent 1px); background-size: 2.7rem 2.7rem; mask-image: linear-gradient(to bottom, black, transparent 92%); }
   .device-frame { position: absolute; inset: 9% 7% 6% 5%; overflow: hidden; padding: clamp(.38rem, 1vw, .7rem); border: 1px solid rgb(255 255 255 / .34); border-radius: clamp(1.6rem, 4vw, 3rem); background: #080a0e; box-shadow: 0 35px 90px rgb(0 0 0 / .36), inset 0 0 0 1px rgb(255 255 255 / .1); transform: rotate(-1.4deg); }
-  .device-frame img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center; border-radius: calc(clamp(1.6rem, 4vw, 3rem) - .55rem); }
+  .device-frame img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center top; border-radius: calc(clamp(1.6rem, 4vw, 3rem) - .55rem); }
   .camera { position: absolute; z-index: 2; left: 50%; top: .9rem; width: .55rem; aspect-ratio: 1; border-radius: 50%; background: #24272d; box-shadow: 0 0 0 .15rem #111318; }
   .app-chip { position: absolute; z-index: 4; left: 0; bottom: 3%; display: flex; align-items: center; gap: .75rem; padding: .65rem .85rem; border: 1px solid rgb(255 255 255 / .3); border-radius: 1.1rem; color: white; background: rgb(16 23 47 / .78); backdrop-filter: blur(16px); box-shadow: 0 18px 40px rgb(0 0 0 / .25); }
   .app-chip img { width: 3.6rem; height: 3.6rem; border-radius: .85rem; }

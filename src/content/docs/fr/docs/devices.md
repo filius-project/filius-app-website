@@ -5,15 +5,15 @@ sidebar:
   order: 4
 ---
 
-La palette des appareils construit la topologie physique. Chaque icône possède un rôle et des ports différents.
+La barre d’appareils à gauche construit la topologie physique. Chaque appareil possède un rôle et des ports différents. Les icônes de cette page sont celles de la disposition classique ; le nouveau design affiche les mêmes appareils avec des symboles plus simples et un libellé.
 
 ## Outil câble
 
 <img class="doc-device" src="/docs-assets/devices/cable.png" alt="Outil câble de Filius on iPad">
 
-L’outil câble relie deux ports libres.
+L’outil câble relie deux ports libres. Dans le nouveau design, il se trouve dans la barre d’outils en bas à gauche.
 
-1. Sélectionnez Câble.
+1. Choisissez **Câble**.
 2. Touchez le premier appareil ou port.
 3. Touchez l’appareil ou le port de destination.
 4. Vérifiez que la ligne de connexion est visible.
@@ -27,7 +27,7 @@ Un port ne peut pas recevoir plusieurs câbles simultanément. Un switch fournit
 **Rôle :** Terminal simulé pour les applications utilisateur et les services serveur.  
 **Port par défaut :** `eth0`  
 **Réglages courants :** Adresse IPv4, masque, passerelle par défaut et DHCP facultatif.  
-**Utilisation :** CMD, navigateur, client e-mail, serveur web, DNS ou DHCP.
+**Utilisation :** ligne de commande, navigateur, client e-mail, serveur web, DNS ou DHCP.
 
 Le PC et le portable se comportent de la même façon au niveau réseau. Leurs icônes différentes rendent les rôles plus lisibles.
 
@@ -67,7 +67,7 @@ Chaque réseau raccordé exige une interface du routeur ayant une adresse de ce 
 
 **Rôle :** Relie un côté LAN à un côté WAN et permet d’étudier la traduction d’adresses.  
 **Ports :** `wan0` et `lan0` fixes.  
-**Utilisation :** Un réseau interne communique avec un second réseau via une adresse externe ; la table NAT peut être consultée et réinitialisée en mode action.
+**Utilisation :** Un réseau interne communique avec un second réseau via une adresse externe ; la table NAT peut être consultée et réinitialisée en mode Simuler.
 
 Branchez le réseau interne sur `lan0` et le réseau extérieur sur `wan0`.
 
@@ -78,6 +78,8 @@ Branchez le réseau interne sur `lan0` et le réseau extérieur sur `wan0`.
 **Rôle :** Crée une liaison point à point déterministe entre deux zones du schéma dessinées séparément.  
 **Port :** `remote0`  
 **Configuration :** Activez les deux Remote Links et donnez-leur le même identifiant de paire unique.
+
+Dans Filius on iPad 2.0, les Remote Links ne s’associent **qu’à l’intérieur d’un même projet**. La connexion **Autre iPad** par le réseau local n’est pas encore disponible ; voir [Compatibilité](../compatibility/).
 
 Les états distinguent non appairé, actif, ambigu et désactivé. Exactement deux liens activés avec le même identifiant forment une paire. Aucun socket du vrai réseau hôte n’est ouvert.
 
@@ -97,5 +99,5 @@ Les types inconnus importés depuis des fichiers `.fls` peuvent être conservés
 | Tester une application client/serveur | Deux terminaux avec les applications adaptées |
 
 :::tip
-Nommez les appareils selon leur rôle : `Client`, `Serveur web`, `DNS` ou `Routeur A`. C’est plus utile pour le cours et l’inspection des paquets que plusieurs PC portant le même nom.
+Nommez les appareils selon leur rôle : `Client`, `Serveur web`, `DNS` ou `Routeur A`. C’est plus utile pour le cours et les échanges de données que plusieurs PC portant le même nom.
 :::

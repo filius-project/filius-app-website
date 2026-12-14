@@ -5,30 +5,30 @@ sidebar:
   order: 8
 ---
 
-Les PC et portables virtuels possèdent leur propre bureau et une zone **Installation de logiciels**. Les applications sont installées appareil par appareil : les rôles client et serveur doivent donc être répartis volontairement.
+Les PC et portables virtuels possèdent leur propre bureau et l’app **Logiciels** pour installer des programmes. Les applications sont installées appareil par appareil : les rôles client et serveur doivent donc être répartis volontairement.
 
-<img class="doc-screenshot" src="/docs-assets/interface/runtime-device.png" alt="Bureau virtuel avec des applications installées dans Filius on iPad" loading="eager">
+<img class="doc-screenshot doc-screenshot--portrait" src="/docs-assets/v2/fr/software.jpg" alt="L’app Logiciels sur un portable virtuel, avec Découvrir, Clients, Serveurs, Outils et Installées dans la barre latérale" loading="eager">
 
 ## Installer ou supprimer une application
 
 1. Terminez la topologie et l’adressage en mode conception.
-2. Démarrez le mode action.
-3. Touchez un PC ou un portable.
-4. Ouvrez **Installation de logiciels** ou le menu d’installation.
-5. Installez l’application voulue. Son icône apparaît sur le bureau virtuel.
+2. Passez en mode **Simuler**.
+3. Touchez un PC ou un portable pour ouvrir la vue ordinateur.
+4. Ouvrez **Logiciels** dans le Dock.
+5. Dans **Découvrir**, **Clients**, **Serveurs** ou **Outils**, touchez **Obtenir** à côté de l’application. Son icône apparaît dans le Dock.
 6. Touchez l’application, configurez-la et démarrez-la.
 
-La suppression retire son lanceur de ce bureau virtuel. Enregistrez le projet avant une modification importante.
+**Installées** liste tous les programmes de l’appareil. Touchez **Désinstaller** pour en retirer un, ou maintenez le doigt sur l’application. Enregistrez le projet avant une modification importante.
 
 :::note
 Toutes les applications ne doivent pas être installées partout. Un essai web exige un serveur web sur un appareil et un navigateur sur un autre. Le courrier électronique exige au minimum un serveur et des clients correctement configurés.
 :::
 
-## CMD
+## Ligne de commande
 
-<img class="doc-app-icon" src="/docs-assets/applications/cmd.png" alt="Icône CMD">
+<img class="doc-app-icon" src="/docs-assets/applications/cmd.png" alt="Icône Ligne de commande">
 
-Le shell de commandes réunit les diagnostics réseau et le système de fichiers virtuel. C’est l’outil principal de dépannage.
+La **ligne de commande** (« CMD » dans les versions précédentes) réunit les diagnostics réseau et le système de fichiers virtuel. C’est l’outil principal de dépannage.
 
 | Groupe                 | Commandes et objectif                                         |
 | ---------------------- | ------------------------------------------------------------- |
@@ -46,7 +46,7 @@ Le shell de commandes réunit les diagnostics réseau et le système de fichiers
 
 Parcourt le système de fichiers virtuel de l’appareil sélectionné. Ces dossiers et fichiers appartiennent à la simulation, pas à la vraie app Fichiers de l’iPad.
 
-**Utilisations :** Contrôler les résultats de l’éditeur de texte, du serveur web, de la messagerie ou de Gnutella ; expliquer les dossiers ; manipuler les mêmes fichiers dans CMD.
+**Utilisations :** Contrôler les résultats de l’éditeur de texte, du serveur web, de la messagerie ou de Gnutella ; expliquer les dossiers ; manipuler les mêmes fichiers dans la ligne de commande.
 
 ## Éditeur de texte
 
@@ -113,7 +113,7 @@ Lance un service simple qui renvoie les données reçues au client. Choisissez u
 
 Se connecte à une adresse et un port via des sockets TCP ou UDP simulés, envoie des données, reçoit une réponse et se déconnecte.
 
-**Expérience type :** Démarrez un serveur Echo sur l’appareil A ; choisissez le même protocole et le même port sur B ; envoyez un texte et comparez la réponse avec l’inspection des paquets.
+**Expérience type :** Démarrez un serveur Echo sur l’appareil A ; choisissez le même protocole et le même port sur B ; envoyez un texte et comparez la réponse avec les échanges de données.
 
 ## Serveur DNS
 
@@ -133,7 +133,7 @@ Stocke des enregistrements DNS typés et répond aux requêtes simulées sur le 
 2. Saisissez le type, le nom, la cible et le TTL de l’enregistrement.
 3. Fournissez des enregistrements `A` adaptés aux cibles `MX` et `NS`. Une délégation peut joindre au record `NS` l’adresse du serveur de noms suivant : c’est un enregistrement d’adresse complémentaire, ou « glue record ».
 4. Configurez cette adresse DNS sur les clients.
-5. Dans l’application Serveur DNS, choisissez le type de recherche `A`, `MX` ou `NS`, puis lancez la requête. Les commandes CMD `host` et `nslookup` vérifient toujours la résolution normale d’un nom vers une adresse.
+5. Dans l’application Serveur DNS, choisissez le type de recherche `A`, `MX` ou `NS`, puis lancez la requête. Les commandes `host` et `nslookup` de la ligne de commande vérifient toujours la résolution normale d’un nom vers une adresse.
 
 **Résolution récursive :** Activez-la lorsque ce serveur doit poursuivre la requête auprès d’autres serveurs DNS. Un serveur DNS de transfert peut aussi être indiqué. Sans serveur de transfert, le résolveur suit les délégations `NS` accessibles, utilise les adresses complémentaires fournies et met les réponses en cache jusqu’à l’expiration de leur TTL.
 
@@ -157,7 +157,7 @@ Le serveur DHCP doit lui-même avoir une configuration fixe cohérente. Toute pa
 
 Filtre le trafic TCP, UDP et ICMP entrant de cet appareil virtuel. ICMP peut être autorisé séparément ; les règles de service peuvent préciser protocole, port et source.
 
-**Expérience pédagogique :** Vérifiez le ping et un service Echo sans filtre. Bloquez ensuite ICMP ou le port choisi et comparez les résultats dans CMD et l’inspection des paquets.
+**Expérience pédagogique :** Vérifiez le ping et un service Echo sans filtre. Bloquez ensuite ICMP ou le port choisi et comparez les résultats dans la ligne de commande et les échanges de données.
 
 ## Serveur de messagerie
 
@@ -206,4 +206,4 @@ L’article de développement [Applications personnalisées sur iPad : pourquoi 
 5. **Service démarré ?** Vérifiez l’application serveur et son port.
 6. **Client correct ?** Vérifiez destination, protocole, port et identifiants.
 7. **Pare-feu ?** Vérifiez les règles entrantes et l’autorisation ICMP.
-8. **Inspecter les paquets :** Utilisez l’inspecteur ou `tcpdump` autour de l’étape en échec.
+8. **Inspecter les paquets :** Utilisez les échanges de données ou `tcpdump` autour de l’étape en échec.

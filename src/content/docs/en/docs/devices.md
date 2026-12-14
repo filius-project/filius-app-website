@@ -1,19 +1,19 @@
 ---
 title: Devices and connections
-description: Cable, PC, notebook, switch, gateway, router, and Remote Link explained in detail.
+description: Cable, PC, notebook, switch, router, gateway, and Remote link explained in detail.
 sidebar:
   order: 4
 ---
 
-The device palette creates the physical topology. Every icon has a different role and set of ports.
+The device sidebar on the left creates the physical topology. Every device has a different role and set of ports. The icons below are the ones from the Classic layout; the new design shows the same devices with simpler symbols and a label.
 
 ## Cable tool
 
 <img class="doc-device" src="/docs-assets/devices/cable.png" alt="Cable tool from Filius on iPad">
 
-The cable tool joins two free ports.
+The cable tool joins two free ports. In the new design it is in the tool pill in the bottom-left corner.
 
-1. Select Cable.
+1. Choose **Cable**.
 2. Tap the first device or port.
 3. Tap the destination device or port.
 4. Confirm that the connection line is visible.
@@ -27,7 +27,7 @@ A port cannot carry multiple cables at the same time. A switch therefore supplie
 **Role:** Simulated endpoint for user applications and server services.  
 **Default port:** `eth0`  
 **Typical settings:** IPv4 address, subnet mask, default gateway, and optional DHCP.  
-**Typical use:** CMD, browser, email client, web server, DNS server, or DHCP server.
+**Typical use:** Command line, browser, email client, web server, DNS server, or DHCP server.
 
 A PC and notebook behave the same at network level. Their different icons make roles easier to recognise in a diagram.
 
@@ -67,7 +67,7 @@ Each attached network needs a router interface with an address from that network
 
 **Role:** Connects a LAN side to a WAN side and can demonstrate address translation.  
 **Ports:** Fixed `wan0` and `lan0`.  
-**Typical use:** An internal network communicates with a second network through one external address; the NAT table can be inspected and reset in action mode.
+**Typical use:** An internal network communicates with a second network through one external address; the NAT table can be inspected and reset in Simulate mode.
 
 Connect the internal network to `lan0` and the outer network to `wan0`.
 
@@ -78,6 +78,8 @@ Connect the internal network to `lan0` and the outer network to `wan0`.
 **Role:** Creates a deterministic point-to-point connection between two separately drawn areas of the topology.  
 **Port:** `remote0`  
 **Configuration:** Enable both Remote Links and assign the same unique pair ID.
+
+In Filius on iPad 2.0, Remote links pair **inside one project** only. The **Another iPad** connection over the local network is not available yet; see [Compatibility](../compatibility/).
 
 Status indicators distinguish unpaired, active, ambiguous, and disabled states. Exactly two enabled links with the same pair ID form a pair. No real host-network sockets are opened.
 
@@ -97,5 +99,5 @@ Unknown device kinds imported from `.fls` files can be preserved as placeholders
 | Test a client/server application | Two endpoints with the appropriate applications installed |
 
 :::tip
-Name devices after their role, such as `Client`, `Web server`, `DNS`, or `Router A`. That is more useful for teaching and packet inspection than many identically named PCs.
+Name devices after their role, such as `Client`, `Web server`, `DNS`, or `Router A`. That is more useful for teaching and for the Data exchange panel than many identically named PCs.
 :::

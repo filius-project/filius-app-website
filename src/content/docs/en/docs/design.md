@@ -1,13 +1,13 @@
 ---
 title: Design mode
-description: Place, connect, select, and fully configure network devices.
+description: Place, connect, select, and configure network devices in Design mode.
 sidebar:
   order: 5
 ---
 
-Design mode creates the physical and logical network structure. See [Devices and connections](../devices/) for every palette symbol.
+Design mode creates the physical and logical network structure. Choose **Design** in the mode switcher at the top. See [Devices and connections](../devices/) for every device in the sidebar.
 
-<img class="doc-screenshot" src="/docs-assets/interface/empty-project.png" alt="Empty design mode with toolbar, device palette, and canvas" loading="eager">
+<img class="doc-screenshot doc-screenshot--portrait" src="/docs-assets/v2/en/ip-lens.jpg" alt="Design mode with the device sidebar, a network of PCs, switches and a router, and the IP lens turned on" loading="eager">
 
 ## 1. Plan the topology
 
@@ -17,13 +17,13 @@ Two endpoints are enough for a first LAN. For three or more participants, a star
 
 ## 2. Place devices
 
-Drag PCs, notebooks, switches, routers, gateways, or Remote Links from the palette to the canvas. Leave room for cables, addresses, and documentation.
+Drag PCs, notebooks, switches, routers, gateways, or Remote links from the device sidebar to the canvas. Leave room for cables, addresses, and documentation. If the sidebar is hidden, tap **Devices** in the top-left corner.
 
-After selecting a device, its name, interfaces, position, and network settings can be edited as supported by that device kind.
+Select a device to open the inspector on the right. Changes there apply at once; **Undo** takes them back.
 
 ## 3. Derive labels from IP and MAC addresses
 
-PC and notebook labels on the canvas can follow their network configuration automatically. Open the device configuration and choose a source under **Device label**:
+PC and notebook labels on the canvas can follow their network configuration automatically. Select the device and, in the inspector, choose a source under **Device label**:
 
 - **Manual name:** shows the device name you entered,
 - **IP address:** shows the primary interface address,
@@ -34,10 +34,11 @@ The manual name remains the fallback when the selected source has no value yet. 
 
 ## 4. Create cables
 
-1. Select the cable tool.
+1. Choose **Cable** in the tool pill in the bottom-left corner.
 2. Tap the first device or a free port.
 3. Tap the destination device or port.
 4. Confirm the line is visible and the port is occupied.
+5. Choose **Select** to go back to moving and selecting devices.
 
 Direct endpoint-to-endpoint links are supported. Use a switch when several devices must share one LAN.
 
@@ -61,7 +62,7 @@ Example:
 | LAN A `192.168.10.0/24` | `192.168.10.1` | `192.168.10.10` | `192.168.10.1`   |
 | LAN B `192.168.20.0/24` | `192.168.20.1` | `192.168.20.10` | `192.168.20.1`   |
 
-The router needs one interface in each network. Without the correct default gateway, an endpoint does not send traffic for the other network to the router.
+The router needs one interface in each network. Turn on the **L3 IP** lens to check: each network gets its own coloured area, and the router should touch all of them. Without the correct default gateway, an endpoint does not send traffic for the other network to the router.
 
 ## 7. Review before simulation
 
@@ -70,7 +71,7 @@ The router needs one interface in each network. Without the correct default gate
 - masks match the planned subnets,
 - each default gateway belongs to the endpoint’s local network,
 - the router is addressed on both sides,
-- Remote Links have one unambiguous pair,
+- Remote links have one unambiguous pair,
 - server devices have meaningful names.
 
 :::caution

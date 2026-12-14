@@ -1,15 +1,20 @@
 ---
 import { Image } from "astro:assets";
 
-import actionModeIcon from "../assets/app/action-mode.png";
 import laptopIcon from "../assets/app/laptop.png";
 import pcIcon from "../assets/app/pc.png";
 import rj45Icon from "../assets/app/rj45.png";
 import saveIcon from "../assets/app/save.png";
 import terminalIcon from "../assets/app/terminal.png";
-import emptyProjectScreenshot from "../assets/screenshots/empty-project.png";
-import packetViewerScreenshot from "../assets/screenshots/packet-viewer.png";
-import runtimeScreenshot from "../assets/screenshots/runtime-device.png";
+import deDataExchange from "../assets/screenshots/v2/de-data-exchange.jpg";
+import deDesktop from "../assets/screenshots/v2/de-desktop.jpg";
+import deIpLens from "../assets/screenshots/v2/de-ip-lens.jpg";
+import enDataExchange from "../assets/screenshots/v2/en-data-exchange.jpg";
+import enDesktop from "../assets/screenshots/v2/en-desktop.jpg";
+import enIpLens from "../assets/screenshots/v2/en-ip-lens.jpg";
+import frDataExchange from "../assets/screenshots/v2/fr-data-exchange.jpg";
+import frDesktop from "../assets/screenshots/v2/fr-desktop.jpg";
+import frIpLens from "../assets/screenshots/v2/fr-ip-lens.jpg";
 import type { Locale } from "../config";
 import { localizedPath } from "../config";
 import { copy } from "../lib/content";
@@ -20,6 +25,11 @@ interface Props {
 
 const { locale } = Astro.props;
 const c = copy[locale];
+const shots = {
+  de: { design: deIpLens, computer: deDesktop, exchange: deDataExchange },
+  en: { design: enIpLens, computer: enDesktop, exchange: enDataExchange },
+  fr: { design: frIpLens, computer: frDesktop, exchange: frDataExchange },
+}[locale];
 const labels = {
   de: {
     step: "Schritt",
@@ -28,21 +38,22 @@ const labels = {
     before: "Bevor du beginnst",
     topologyAlt: "Ein PC und ein Notebook aus Filius on iPad sind direkt mit einem Kabel verbunden.",
     visualAlt: [
-      "Echte App-Aufnahme eines neuen, leeren Projekts mit Werkzeugleiste, Gerätepalette und Arbeitsfläche.",
-      "Die originalen PC- und Notebook-Symbole aus der Gerätepalette.",
+      "Echte App-Aufnahme des Modus „Entwurf“ mit Modusumschalter, Geräteleiste und Arbeitsfläche.",
+      "Die PC- und Notebook-Symbole der App.",
       "PC und Notebook, verbunden mit dem originalen Kabel-Symbol.",
       "PC und Notebook mit den IPv4-Adressen 192.168.1.10 und 192.168.1.20.",
-      "Echte App-Aufnahme des Aktionsmodus und eines geöffneten virtuellen Rechners.",
-      "Das originale Kommandozeilen-Symbol mit einem erfolgreichen Ping-Befehl.",
-      "Echte App-Aufnahme der Paketansicht neben der Speichern-Schaltfläche.",
+      "Echte App-Aufnahme eines geöffneten virtuellen Rechners mit Dock im Modus „Simulieren“.",
+      "Das Befehlszeilen-Symbol mit einem erfolgreichen Ping-Befehl.",
+      "Echte App-Aufnahme des Datenaustauschs mit Zeitleiste und Paket.",
     ],
     source: "Originale App-Assets",
     screenshot: "Echte App-Aufnahme",
-    emptyCanvas: "Leere Arbeitsfläche",
-    palette: "Gerätepalette",
+    emptyCanvas: "Modus „Entwurf“",
+    palette: "Geräteleiste",
     configured: "Gleiches IPv4-Netz",
-    actionMode: "Aktionsmodus",
-    packetView: "Paketansicht und Projektdatei",
+    actionMode: "Simulieren",
+    terminal: "Befehlszeile",
+    packetView: "Datenaustausch und Projektdatei",
   },
   en: {
     step: "Step",
@@ -51,21 +62,22 @@ const labels = {
     before: "Before you start",
     topologyAlt: "A PC and notebook from Filius on iPad connected directly by a cable.",
     visualAlt: [
-      "A real app capture of a new empty project with its toolbar, device palette, and design canvas.",
-      "The original PC and notebook icons from the device palette.",
+      "A real app capture of Design mode with the mode switcher, device sidebar, and canvas.",
+      "The PC and notebook icons from the app.",
       "A PC and notebook connected with the original cable icon.",
       "A PC and notebook with IPv4 addresses 192.168.1.10 and 192.168.1.20.",
-      "A real app capture showing action mode and an open virtual computer.",
-      "The original command-line icon with a successful ping command.",
-      "A real app capture of packet inspection beside the Save button.",
+      "A real app capture of an open virtual computer with its Dock in Simulate mode.",
+      "The command-line icon with a successful ping command.",
+      "A real app capture of the Data exchange panel with its timeline and a packet.",
     ],
     source: "Original app assets",
     screenshot: "Real app capture",
-    emptyCanvas: "Empty design canvas",
-    palette: "Device palette",
+    emptyCanvas: "Design mode",
+    palette: "Device sidebar",
     configured: "Same IPv4 network",
-    actionMode: "Action mode",
-    packetView: "Packet inspection and project file",
+    actionMode: "Simulate",
+    terminal: "Command line",
+    packetView: "Data exchange and project file",
   },
   fr: {
     step: "Étape",
@@ -74,21 +86,22 @@ const labels = {
     before: "Avant de commencer",
     topologyAlt: "Un PC et un portable de Filius on iPad reliés directement par un câble.",
     visualAlt: [
-      "Une vraie capture d’un nouveau projet vide avec sa barre d’outils, sa palette d’appareils et sa zone de conception.",
-      "Les icônes PC et portable originales de la palette des appareils.",
+      "Une vraie capture du mode Conception avec le sélecteur de mode, la barre d’appareils et la zone de travail.",
+      "Les icônes PC et portable de l’app.",
       "Un PC et un portable reliés avec l’icône de câble originale.",
       "Un PC et un portable avec les adresses IPv4 192.168.1.10 et 192.168.1.20.",
-      "Une vraie capture de l’app montrant le mode action et un ordinateur virtuel ouvert.",
-      "L’icône de ligne de commande originale avec une commande ping réussie.",
-      "Une vraie capture de l’inspection des paquets à côté du bouton Enregistrer.",
+      "Une vraie capture d’un ordinateur virtuel ouvert avec son Dock en mode Simuler.",
+      "L’icône de la ligne de commande avec une commande ping réussie.",
+      "Une vraie capture du panneau Échanges de données avec sa chronologie et un paquet.",
     ],
     source: "Ressources originales de l’app",
     screenshot: "Vraie capture de l’app",
-    emptyCanvas: "Zone de conception vide",
-    palette: "Palette des appareils",
+    emptyCanvas: "Mode Conception",
+    palette: "Barre d’appareils",
     configured: "Même réseau IPv4",
-    actionMode: "Mode action",
-    packetView: "Inspection des paquets et fichier projet",
+    actionMode: "Simuler",
+    terminal: "Ligne de commande",
+    packetView: "Échanges de données et fichier projet",
   },
 }[locale];
 ---
@@ -149,7 +162,7 @@ const labels = {
               <div class="screenshot-stage screenshot-stage--empty">
                 <span class="media-label">{labels.screenshot}</span>
                 <Image
-                  src={emptyProjectScreenshot}
+                  src={shots.design}
                   alt={labels.visualAlt[index]}
                   widths={[520, 760, 1040]}
                   sizes="(max-width: 928px) 85vw, 42vw"
@@ -209,17 +222,17 @@ const labels = {
               </>
             )}
             {index === 4 && (
-              <div class="screenshot-stage">
+              <div class="screenshot-stage screenshot-stage--computer">
                 <span class="media-label">{labels.screenshot}</span>
                 <Image
-                  src={runtimeScreenshot}
+                  src={shots.computer}
                   alt={labels.visualAlt[index]}
                   widths={[520, 760, 1040]}
                   sizes="(max-width: 928px) 85vw, 42vw"
                   loading="eager"
                 />
                 <span class="mode-chip">
-                  <Image loading="eager" src={actionModeIcon} alt="" width={50} height={50} />
+                  <span class="mode-play" aria-hidden="true">▶</span>
                   <strong>{labels.actionMode}</strong>
                 </span>
               </div>
@@ -229,7 +242,7 @@ const labels = {
                 <div class="terminal-stage">
                   <div class="terminal-titlebar">
                     <Image loading="eager" src={terminalIcon} alt="" width={64} height={64} />
-                    <span>CMD · 192.168.1.10</span>
+                    <span>{labels.terminal} · 192.168.1.10</span>
                   </div>
                   <pre><code>$ ping 192.168.1.20<br />reply from 192.168.1.20 · 1 ms<br />reply from 192.168.1.20 · 1 ms<br /><b>2 packets received · 0% loss</b></code></pre>
                 </div>
@@ -239,7 +252,7 @@ const labels = {
               <div class="screenshot-stage screenshot-stage--packet">
                 <span class="media-label">{labels.screenshot}</span>
                 <Image
-                  src={packetViewerScreenshot}
+                  src={shots.exchange}
                   alt={labels.visualAlt[index]}
                   widths={[520, 760, 1040]}
                   sizes="(max-width: 928px) 85vw, 42vw"
@@ -587,14 +600,26 @@ const labels = {
     object-position: center;
   }
   .screenshot-stage--empty > picture img,
-  .screenshot-stage--empty > img {
+  .screenshot-stage--empty > img,
+  .screenshot-stage--computer > picture img,
+  .screenshot-stage--computer > img {
     object-fit: cover;
-    object-position: 18% top;
+    object-position: center top;
   }
   .screenshot-stage--packet > picture img,
   .screenshot-stage--packet > img {
-    object-fit: contain;
-    object-position: center;
+    object-fit: cover;
+    object-position: center bottom;
+  }
+  .mode-play {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 0.8rem;
+    color: white;
+    background: #1f9d55;
+    font-size: 1rem;
   }
   .media-label {
     top: 1.8rem;

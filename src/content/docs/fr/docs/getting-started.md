@@ -23,4 +23,6 @@ Utilisez des noms, adresses et contenus synthétiques pour les fichiers distribu
 
 ## Interface
 
-Les zones principales sont la barre de fichiers et de modes, la palette de matériel, la zone de topologie, l’inspecteur adaptatif et les espaces d’exécution. La disposition s’adapte au portrait, au paysage et à Split View.
+Les zones principales sont la barre du haut avec les modes **Conception**, **Simuler** et **Documenter**, la barre d’appareils à gauche, la zone de travail avec la loupe des couches, l’inspecteur et la vue ordinateur de chaque appareil virtuel. La disposition s’adapte au portrait, au paysage, à Split View et au mode sombre. Voir [Interface et commandes](../interface/).
+
+Si vos fiches de travail montrent les écrans de la version 1.0, activez **Réglages › Apparence › Disposition classique**.

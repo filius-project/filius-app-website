@@ -25,10 +25,12 @@ Verwende für Unterrichtsmaterial synthetische Namen, Adressen und Inhalte. So k
 
 Die wichtigsten Bereiche sind:
 
-- die Werkzeugleiste für Neu, Öffnen, Speichern und Moduswechsel;
-- die Gerätepalette;
-- die Topologie-Arbeitsfläche;
-- der adaptive Inspektor für Auswahl und Konfiguration;
-- Laufzeitfenster für virtuelle Geräte, Anwendungen und Diagnosen.
+- die obere Leiste mit den Modi **Entwurf**, **Simulieren** und **Dokumentieren**;
+- die Geräteleiste links;
+- die Arbeitsfläche mit der Schichtenlupe;
+- der Inspektor für Auswahl und Konfiguration;
+- die Rechneransicht jedes virtuellen Geräts mit Dock und Anwendungen.
 
-Die Oberfläche passt sich an Hochformat, Querformat und Split View an. Wesentliche Funktionen dürfen nicht von einer Mauszeiger-Hoveraktion abhängen.
+Die Oberfläche passt sich an Hochformat, Querformat, Split View und den Dunkelmodus an. Jede Schaltfläche trägt eine Beschriftung, weil es auf dem iPad keine Hover-Hinweise gibt. Details stehen unter [Oberfläche und Bedienelemente](../interface/).
+
+Zeigen deine Arbeitsblätter noch die Bildschirme von Version 1.0, schalte **Einstellungen › Darstellung › Klassisches Layout** ein.
