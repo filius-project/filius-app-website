@@ -5,9 +5,9 @@ sidebar:
   order: 5
 ---
 
-Le mode conception construit la structure physique et logique du réseau. Consultez [Appareils et connexions](../devices/) pour chaque symbole de la palette.
+Le mode conception construit la structure physique et logique du réseau. Choisissez **Conception** dans le sélecteur de mode en haut. Consultez [Appareils et connexions](../devices/) pour chaque appareil de la barre latérale.
 
-<img class="doc-screenshot" src="/docs-assets/interface/empty-project.png" alt="Mode conception vide avec barre d’outils, palette d’appareils et zone de travail" loading="eager">
+<img class="doc-screenshot doc-screenshot--portrait" src="/docs-assets/v2/fr/ip-lens.jpg" alt="Mode Conception avec la barre d’appareils, un réseau de portables, commutateurs et routeur, et la loupe IP activée" loading="eager">
 
 ## 1. Planifier la topologie
 
@@ -17,13 +17,13 @@ Deux terminaux suffisent pour un premier LAN. À partir de trois participants, u
 
 ## 2. Placer les appareils
 
-Faites glisser PC, portables, switches, routeurs, passerelles ou Remote Links depuis la palette. Laissez de la place pour les câbles, les adresses et la documentation.
+Faites glisser PC, portables, switches, routeurs, passerelles ou Remote Links depuis la barre d’appareils à gauche. Si elle est masquée, touchez **Appareils** en haut à gauche. Laissez de la place pour les câbles, les adresses et la documentation.
 
 Après sélection, le nom, les interfaces, la position et les réglages réseau peuvent être modifiés selon le type d’appareil.
 
 ## 3. Créer les étiquettes à partir des adresses IP et MAC
 
-L’étiquette d’un PC ou d’un portable sur le canevas peut suivre automatiquement sa configuration réseau. Ouvrez la configuration de l’appareil et choisissez une source sous **Étiquette de l’appareil** :
+L’étiquette d’un PC ou d’un portable sur le canevas peut suivre automatiquement sa configuration réseau. Sélectionnez l’appareil et, dans l’inspecteur, choisissez une source sous **Étiquette de l’appareil** :
 
 - **Nom manuel :** affiche le nom saisi,
 - **Adresse IP :** affiche l’adresse de l’interface principale,
@@ -34,10 +34,11 @@ Le nom manuel reste la valeur de secours lorsque la source choisie n’est pas e
 
 ## 4. Créer les câbles
 
-1. Sélectionnez l’outil câble.
+1. Choisissez **Câble** dans la barre d’outils en bas à gauche.
 2. Touchez le premier appareil ou un port libre.
 3. Touchez l’appareil ou le port cible.
 4. Vérifiez que la ligne est visible et que le port est occupé.
+5. Revenez à **Sélectionner** pour déplacer et sélectionner les appareils.
 
 Une liaison directe entre terminaux est possible. Utilisez un switch lorsque plusieurs appareils partagent un LAN.
 
@@ -59,7 +60,7 @@ Avec `/24`, les trois premiers groupes sont identiques et le dernier nombre doit
 | LAN A `192.168.10.0/24` | `192.168.10.1`     | `192.168.10.10` | `192.168.10.1`         |
 | LAN B `192.168.20.0/24` | `192.168.20.1`     | `192.168.20.10` | `192.168.20.1`         |
 
-Le routeur exige une interface dans chaque réseau. Sans passerelle correcte, le terminal n’envoie pas les paquets destinés à l’autre réseau au routeur.
+Le routeur exige une interface dans chaque réseau. Pour vérifier, activez la loupe **L3 IP** : chaque réseau reçoit sa propre zone colorée et le routeur doit toucher chacune d’elles. Sans passerelle correcte, le terminal n’envoie pas les paquets destinés à l’autre réseau au routeur.
 
 ## 7. Vérifier avant la simulation
 

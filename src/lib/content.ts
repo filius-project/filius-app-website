@@ -188,38 +188,38 @@ export const copy: Record<Locale, SiteCopy> = {
       steps: [
         {
           title: "Neues Projekt anlegen",
-          body: "Öffne Filius on iPad und wähle „Neu“. Du startest auf einer leeren Arbeitsfläche im Entwurfsmodus.",
+          body: "Öffne Filius on iPad und wähle „Mehr › Neu“. Du startest auf einer leeren Arbeitsfläche im Modus „Entwurf“.",
           result: "Eine leere Topologie ist sichtbar.",
         },
         {
           title: "Zwei Rechner platzieren",
-          body: "Ziehe zwei PCs oder Notebooks aus der Gerätepalette auf die Arbeitsfläche.",
+          body: "Ziehe zwei Rechner oder Notebooks aus der Geräteleiste links auf die Arbeitsfläche.",
           result: "Beide Geräte stehen mit etwas Abstand nebeneinander.",
         },
         {
           title: "Geräte verbinden",
-          body: "Wähle das Kabelwerkzeug und tippe nacheinander auf beide Geräte.",
+          body: "Wähle unten links „Kabel“ und tippe nacheinander auf beide Geräte.",
           result: "Eine direkte Kabelverbindung verbindet beide Geräte.",
         },
         {
           title: "IP-Adressen vergeben",
-          body: "Öffne die Eigenschaften des ersten Geräts und setze 192.168.1.10/24. Verwende am zweiten Gerät 192.168.1.20/24.",
+          body: "Wähle das erste Gerät aus und setze im Inspektor rechts 192.168.1.10/24. Verwende am zweiten Gerät 192.168.1.20/24.",
           result: "Beide Geräte liegen im selben IPv4-Netz.",
         },
         {
           title: "Simulation starten",
-          body: "Wechsle in den Aktionsmodus und starte die Simulation.",
+          body: "Tippe oben auf „Simulieren“. Die Simulation startet.",
           result: "Die virtuellen Geräte und Anwendungen werden verfügbar.",
         },
         {
           title: "Ping ausführen",
-          body: "Öffne auf 192.168.1.10 die Kommandozeile und führe „ping 192.168.1.20“ aus.",
+          body: "Tippe auf das Gerät mit 192.168.1.10, öffne im Dock die Befehlszeile und führe „ping 192.168.1.20“ aus. Fehlt sie, installiere sie über die App „Software“.",
           result:
-            "Antworten des zweiten Geräts erscheinen in der Kommandozeile.",
+            "Antworten des zweiten Geräts erscheinen in der Befehlszeile.",
         },
         {
           title: "Ergebnis prüfen und speichern",
-          body: "Öffne bei Bedarf die Paketansicht. Speichere das Projekt anschließend als .fls-Datei.",
+          body: "Öffne bei Bedarf „Datenaustausch“ und sieh dir die Pakete an. Speichere das Projekt anschließend über „Mehr › Speichern“ als .fls-Datei.",
           result:
             "Das funktionierende Netzwerk kann später wieder geöffnet werden.",
         },
@@ -483,37 +483,37 @@ export const copy: Record<Locale, SiteCopy> = {
       steps: [
         {
           title: "Create a new project",
-          body: "Open Filius on iPad and choose New. Start with an empty design canvas.",
+          body: "Open Filius on iPad and choose More › New. You start on an empty canvas in Design mode.",
           result: "An empty topology is visible.",
         },
         {
           title: "Place two computers",
-          body: "Drag two PCs or notebooks from the device palette onto the canvas.",
+          body: "Drag two PCs or notebooks from the device sidebar on the left onto the canvas.",
           result: "Two devices sit apart on the canvas.",
         },
         {
           title: "Connect the devices",
-          body: "Choose the cable tool and tap both devices in sequence.",
+          body: "Choose Cable in the bottom-left corner and tap both devices in sequence.",
           result: "A direct cable joins them.",
         },
         {
           title: "Assign IP addresses",
-          body: "Set the first device to 192.168.1.10/24 and the second to 192.168.1.20/24.",
+          body: "Select the first device and set 192.168.1.10/24 in the inspector on the right. Use 192.168.1.20/24 for the second.",
           result: "Both devices share the same IPv4 network.",
         },
         {
           title: "Start simulation",
-          body: "Switch to action mode and start the simulation.",
+          body: "Tap Simulate at the top. The simulation starts.",
           result: "Virtual devices and applications become available.",
         },
         {
           title: "Run ping",
-          body: "Open the terminal on 192.168.1.10 and run “ping 192.168.1.20”.",
+          body: "Tap the device with 192.168.1.10, open the Command line in its Dock, and run “ping 192.168.1.20”. If it is missing, install it from the Software app.",
           result: "Replies from the second device appear.",
         },
         {
           title: "Inspect and save",
-          body: "Open packet inspection if useful, then save the project as an .fls file.",
+          body: "Open Data exchange to look at the packets if useful, then save the project as an .fls file with More › Save.",
           result: "The working network can be reopened later.",
         },
       ],
@@ -775,37 +775,37 @@ export const copy: Record<Locale, SiteCopy> = {
       steps: [
         {
           title: "Créer un projet",
-          body: "Ouvrez Filius on iPad et choisissez Nouveau pour obtenir une zone de conception vide.",
+          body: "Ouvrez Filius on iPad et choisissez Plus › Nouveau. Vous commencez sur une zone vide en mode Conception.",
           result: "Une topologie vide est visible.",
         },
         {
           title: "Placer deux ordinateurs",
-          body: "Faites glisser deux PC ou portables depuis la palette.",
+          body: "Faites glisser deux PC ou ordinateurs portables depuis la barre d’appareils à gauche.",
           result: "Deux appareils apparaissent sur la zone de travail.",
         },
         {
           title: "Relier les appareils",
-          body: "Choisissez l’outil câble, puis touchez les deux appareils.",
+          body: "Choisissez Câble en bas à gauche, puis touchez les deux appareils.",
           result: "Un câble direct les relie.",
         },
         {
           title: "Attribuer les adresses IP",
-          body: "Configurez 192.168.1.10/24 sur le premier et 192.168.1.20/24 sur le second.",
+          body: "Sélectionnez le premier appareil et saisissez 192.168.1.10/24 dans l’inspecteur à droite. Utilisez 192.168.1.20/24 pour le second.",
           result: "Les deux appareils partagent le même réseau IPv4.",
         },
         {
           title: "Démarrer la simulation",
-          body: "Passez en mode action et lancez la simulation.",
+          body: "Touchez Simuler en haut. La simulation démarre.",
           result: "Les appareils et applications virtuels sont disponibles.",
         },
         {
           title: "Exécuter ping",
-          body: "Ouvrez le terminal sur 192.168.1.10 et saisissez « ping 192.168.1.20 ».",
+          body: "Touchez l’appareil 192.168.1.10, ouvrez la Ligne de commande dans son Dock et saisissez « ping 192.168.1.20 ». Si elle manque, installez-la depuis l’app Logiciels.",
           result: "Les réponses du second appareil apparaissent.",
         },
         {
           title: "Inspecter et enregistrer",
-          body: "Consultez les paquets si nécessaire, puis enregistrez le projet au format .fls.",
+          body: "Ouvrez Échanges de données pour voir les paquets si nécessaire, puis enregistrez le projet au format .fls avec Plus › Enregistrer.",
           result: "Le réseau fonctionnel peut être rouvert.",
         },
       ],

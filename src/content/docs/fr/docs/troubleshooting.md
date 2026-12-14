@@ -18,7 +18,7 @@ Vérifiez le câble, l’unicité des adresses, le préfixe réseau, les routes 
 
 ## Application absente
 
-Vérifiez son installation dans le gestionnaire de logiciels. Certaines applications nécessitent aussi une configuration réseau valide ou un serveur actif.
+Ouvrez l’app **Logiciels** dans le Dock de l’appareil et vérifiez sous **Installées**. Certaines applications nécessitent aussi une configuration réseau valide ou un serveur actif.
 
 ## Assistance
 

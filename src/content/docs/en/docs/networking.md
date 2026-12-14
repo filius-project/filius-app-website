@@ -21,7 +21,7 @@ ARP maps a local IPv4 address to a hardware address. An ARP exchange can therefo
 - Target in another subnet: ARP asks for the default gateway.
 - Incorrect mask: the sender can incorrectly search for the target locally or send unnecessarily to a gateway.
 
-CMD provides `arp` and `arpsend` for diagnostics and controlled experiments.
+The Command line provides `arp` and `arpsend` for diagnostics and controlled experiments.
 
 ## IPv4 and ICMP
 
@@ -56,7 +56,7 @@ DNS uses UDP port `53` and models more than a simple name table:
 
 A recursive resolver can send requests to a configured forwarder or follow `NS` referrals until it reaches an authoritative server. Glue addresses make the next name server reachable without creating another circular lookup. Successful answers are cached according to their TTL.
 
-**Observe it:** Build root, zone, and target DNS servers in separate networks. Select the `A`, `MX`, or `NS` lookup type in the DNS Server application, repeat a lookup to see a cache hit, and then interrupt a route to compare cached data with fresh recursion. Use CMD `host` or `nslookup` to test normal hostname-to-address resolution independently of web or email applications.
+**Observe it:** Build root, zone, and target DNS servers in separate networks. Select the `A`, `MX`, or `NS` lookup type in the DNS Server application, repeat a lookup to see a cache hit, and then interrupt a route to compare cached data with fresh recursion. Use `host` or `nslookup` in the Command line to test normal hostname-to-address resolution independently of web or email applications.
 
 ## Firewall
 
@@ -70,7 +70,7 @@ A gateway separates LAN and WAN sides. NAT can map internal senders to one exter
 
 Routers and gateways can expose their simulated configuration as HTTP administration under `/admin`. A different virtual computer can then inspect and change routing, DHCP, NAT, port forwarding, and firewall settings while the experiment is running.
 
-1. Open the router or gateway in action mode.
+1. Open the router or gateway in Simulate mode.
 2. Enable **Allow web administration**, choose a port from `1` to `65535`, and add at least one allowed IPv4 source network with its mask.
 3. Save the policy and start administration.
 4. On an allowed client, open `http://<router-address>:<port>/admin` in the web browser.
@@ -82,10 +82,11 @@ An enabled service with no allowed source network denies all access. Invalid cha
 
 Use these together:
 
-- CMD (`ipconfig`, `arp`, `route`, `netstat`, `tcpdump`),
+- the Command line (`ipconfig`, `arp`, `route`, `netstat`, `tcpdump`),
 - interface and route tables,
 - service state and application logs,
-- layered packet inspection,
+- the Data exchange panel with packets as nested envelopes,
+- the layer lens on the canvas,
 - NAT, DHCP, and DNS state.
 
 :::note

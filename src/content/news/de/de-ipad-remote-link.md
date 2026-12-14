@@ -5,6 +5,7 @@ slug: ipad-remote-link
 title: "Zwei iPads, ein simuliertes Netz: Remote Link über das lokale Netzwerk"
 summary: "Remote Link verbindet künftig zwei laufende Filius-Simulationen auf unterschiedlichen iPads – mit vollständigen Ethernet-Frames, automatischer Suche und verschlüsselter Übertragung."
 publishedAt: 2026-08-12
+updatedAt: 2026-12-14
 kind: development
 topics:
   - Remote Link
@@ -14,6 +15,8 @@ topics:
 readingMinutes: 5
 featured: false
 ---
+
+> **Nachtrag, 14. Dezember 2026:** Filius on iPad 2.0 enthält die Verbindung **Anderes iPad** noch nicht. Remote Link funktioniert wie bisher innerhalb eines Projekts. Den Modus für zwei iPads schalten wir frei, sobald er den unten beschriebenen Test mit zwei echten iPads bestanden hat.
 
 Zwei Lerngruppen entwerfen getrennte Netze, starten ihre Simulationen auf zwei iPads – und verbinden beide Topologien über das echte lokale Netzwerk. Genau diese Unterrichtssituation soll der neue iPad-zu-iPad-Modus von Remote Link ermöglichen.
 

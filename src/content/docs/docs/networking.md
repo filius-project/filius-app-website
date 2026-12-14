@@ -21,7 +21,7 @@ ARP ordnet eine lokale IPv4-Adresse einer Hardwareadresse zu. Vor einem ersten I
 - Ziel in anderem Subnetz: ARP fragt nach dem Standardgateway.
 - Falsche Maske: Der Sender kann fälschlich das Ziel direkt suchen oder unnötig zum Gateway senden.
 
-CMD bietet `arp` und `arpsend` für Diagnose und kontrollierte Experimente.
+Die Befehlszeile bietet `arp` und `arpsend` für Diagnose und kontrollierte Experimente.
 
 ## IPv4 und ICMP
 
@@ -56,7 +56,7 @@ DNS nutzt UDP-Port `53` und bildet mehr als eine einfache Namenstabelle ab:
 
 Ein rekursiver Resolver kann Anfragen an einen konfigurierten Forwarder weitergeben oder `NS`-Verweisen bis zum autoritativen Server folgen. Glue-Adressen machen den nächsten Nameserver erreichbar, ohne eine endlose Zusatzabfrage zu erzeugen. Erfolgreiche Antworten werden entsprechend ihrer TTL zwischengespeichert.
 
-**Beobachten:** Baue Root-, Zonen- und Ziel-DNS-Server in getrennten Netzen auf. Wähle in der DNS-Server-Anwendung den Suchtyp `A`, `MX` oder `NS`, wiederhole die Suche für einen Cache-Treffer und unterbrich anschließend eine Route, um den Unterschied zwischen Cache und neuer Rekursion zu sehen. Mit `host` oder `nslookup` in CMD lässt sich die normale Hostname-zu-Adresse-Auflösung unabhängig von Web- oder E-Mail-Anwendungen prüfen.
+**Beobachten:** Baue Root-, Zonen- und Ziel-DNS-Server in getrennten Netzen auf. Wähle in der DNS-Server-Anwendung den Suchtyp `A`, `MX` oder `NS`, wiederhole die Suche für einen Cache-Treffer und unterbrich anschließend eine Route, um den Unterschied zwischen Cache und neuer Rekursion zu sehen. Mit `host` oder `nslookup` in der Befehlszeile lässt sich die normale Hostname-zu-Adresse-Auflösung unabhängig von Web- oder E-Mail-Anwendungen prüfen.
 
 ## Firewall
 
@@ -70,7 +70,7 @@ Das Gateway trennt LAN- und WAN-Seite. NAT kann interne Absender auf eine äuße
 
 Router und Gateways können ihre simulierte Konfiguration als HTTP-Administration unter `/admin` bereitstellen. Damit lässt sich von einem anderen virtuellen Rechner aus untersuchen, wie Änderungen an Routing, DHCP, NAT, Portweiterleitungen und Firewallregeln das Netz beeinflussen.
 
-1. Router oder Gateway im Aktionsmodus öffnen.
+1. Router oder Gateway im Modus „Simulieren“ öffnen.
 2. **Webadministration erlauben**, einen Port zwischen `1` und `65535` wählen und mindestens ein erlaubtes IPv4-Quellnetz mit Maske hinzufügen.
 3. Richtlinie speichern und die Administration starten.
 4. Auf einem berechtigten Client `http://<router-adresse>:<port>/admin` im Webbrowser öffnen.
@@ -82,10 +82,11 @@ Ein aktivierter Dienst ohne erlaubtes Quellnetz verweigert jeden Zugriff. Ungül
 
 Verwende gemeinsam:
 
-- CMD (`ipconfig`, `arp`, `route`, `netstat`, `tcpdump`),
+- Befehlszeile (`ipconfig`, `arp`, `route`, `netstat`, `tcpdump`),
 - Schnittstellen- und Routentabellen,
 - Dienststatus und Anwendungsprotokolle,
-- Paketansicht nach Schicht,
+- Datenaustausch mit Paketen als verschachtelte Umschläge,
+- Schichtenlupe auf der Arbeitsfläche,
 - NAT-, DHCP- und DNS-Status.
 
 :::note

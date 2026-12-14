@@ -23,4 +23,6 @@ Use synthetic names, addresses, and content in classroom projects so files can b
 
 ## Interface
 
-The main areas are the file and mode toolbar, hardware palette, topology canvas, adaptive inspector, and runtime workspaces for virtual devices and diagnostics. Layout adapts to portrait, landscape, and Split View.
+The main areas are the top bar with the Design, Simulate, and Document modes, the device sidebar, the canvas with the layer lens, the inspector, and the computer view of each virtual device. The layout adapts to portrait, landscape, Split View, and dark mode. See [Interface and controls](../interface/).
+
+If your worksheets show the screens of version 1.0, turn on **Settings › Appearance › Classic layout**.

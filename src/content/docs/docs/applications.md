@@ -5,30 +5,30 @@ sidebar:
   order: 8
 ---
 
-Virtuelle Rechner und Notebooks besitzen einen eigenen Desktop und eine **Software-Installation**. Anwendungen werden pro Gerät installiert; Server- und Clientrollen müssen daher bewusst verteilt werden.
+Virtuelle Rechner und Notebooks besitzen einen eigenen Schreibtisch und die App **Software** zum Installieren von Programmen. Anwendungen werden pro Gerät installiert; Server- und Clientrollen müssen daher bewusst verteilt werden.
 
-<img class="doc-screenshot" src="/docs-assets/interface/runtime-device.png" alt="Virtueller Desktop mit installierten Anwendungen in Filius on iPad" loading="eager">
+<img class="doc-screenshot doc-screenshot--portrait" src="/docs-assets/v2/de/software.jpg" alt="Die App Software auf einem virtuellen Notebook mit Entdecken, Clients, Server, Werkzeuge und Installiert in der Seitenleiste" loading="eager">
 
 ## Anwendung installieren oder entfernen
 
 1. Netzwerk im Entwurfsmodus fertigstellen und adressieren.
-2. Aktionsmodus starten.
-3. Rechner oder Notebook antippen.
-4. **Software-Installation** beziehungsweise das Installer-Menü öffnen.
-5. Gewünschte Anwendung installieren. Das Symbol erscheint auf dem virtuellen Desktop.
+2. Zu **Simulieren** wechseln.
+3. Rechner oder Notebook antippen, um die Rechneransicht zu öffnen.
+4. Im Dock die App **Software** öffnen.
+5. In **Entdecken**, **Clients**, **Server** oder **Werkzeuge** neben der Anwendung auf **Laden** tippen. Das Symbol erscheint im Dock.
 6. Anwendung antippen, konfigurieren und starten.
 
-Eine Anwendung zu entfernen löscht ihren Startpunkt vom Desktop. Vor wichtigen Änderungen sollte das Projekt gespeichert werden.
+Unter **Installiert** stehen alle Programme dieses Geräts. Dort entfernt **Deinstallieren** eine Anwendung; alternativ das Symbol gedrückt halten. Vor wichtigen Änderungen sollte das Projekt gespeichert werden.
 
 :::note
 Nicht jede Anwendung gehört auf jedes Gerät. Bei einem Webversuch benötigt ein Gerät den Webserver, ein anderes den Webbrowser. Für E-Mail werden mindestens E-Mail-Server und passend konfigurierte Clients benötigt.
 :::
 
-## CMD
+## Befehlszeile
 
-<img class="doc-app-icon" src="/docs-assets/applications/cmd.png" alt="CMD-Symbol">
+<img class="doc-app-icon" src="/docs-assets/applications/cmd.png" alt="Befehlszeilen-Symbol">
 
-Die Kommandozeile verbindet Netzwerkdiagnose und virtuelles Dateisystem. Sie ist das wichtigste Werkzeug für die Fehlersuche.
+Die **Befehlszeile** (in früheren Versionen „CMD“) verbindet Netzwerkdiagnose und virtuelles Dateisystem. Sie ist das wichtigste Werkzeug für die Fehlersuche.
 
 | Gruppe                    | Befehle und Zweck                                             |
 | ------------------------- | ------------------------------------------------------------- |
@@ -46,7 +46,7 @@ Die Kommandozeile verbindet Netzwerkdiagnose und virtuelles Dateisystem. Sie ist
 
 Durchsucht das virtuelle Dateisystem des ausgewählten Geräts. Verzeichnisse und Dateien sind Teil der Simulation, nicht der echten Dateien-App des iPads.
 
-**Geeignet für:** Ergebnisse aus Texteditor, Webserver, E-Mail oder Gnutella kontrollieren; Verzeichnisstrukturen erklären; dieselben Dateien anschließend in CMD verwenden.
+**Geeignet für:** Ergebnisse aus Texteditor, Webserver, E-Mail oder Gnutella kontrollieren; Verzeichnisstrukturen erklären; dieselben Dateien anschließend in der Befehlszeile verwenden.
 
 ## Texteditor
 
@@ -54,7 +54,7 @@ Durchsucht das virtuelle Dateisystem des ausgewählten Geräts. Verzeichnisse un
 
 Erstellt und bearbeitet Textdateien im virtuellen Dateisystem. Entwürfe können gespeichert oder auf den letzten gespeicherten Stand zurückgesetzt werden.
 
-**Geeignet für:** HTML-Seiten für den Webserver, einfache Textdateien für Dateiübertragung oder Peer-to-Peer-Freigaben und das Zusammenspiel mit `cat` in CMD.
+**Geeignet für:** HTML-Seiten für den Webserver, einfache Textdateien für Dateiübertragung oder Peer-to-Peer-Freigaben und das Zusammenspiel mit `cat` in der Befehlszeile.
 
 ## Bildbetrachter
 
@@ -113,7 +113,7 @@ Startet einen einfachen Dienst, der empfangene Nutzdaten zurücksendet. Port und
 
 Verbindet sich über simulierte TCP- oder UDP-Sockets mit einer Zieladresse und einem Zielport, sendet Daten, empfängt Antworten und trennt die Verbindung wieder.
 
-**Typischer Versuch:** Echo-Server auf Gerät A starten; auf Gerät B dasselbe Protokoll und denselben Port wählen; Text senden und zurückgesendete Daten sowie Paketansicht vergleichen.
+**Typischer Versuch:** Echo-Server auf Gerät A starten; auf Gerät B dasselbe Protokoll und denselben Port wählen; Text senden und zurückgesendete Daten sowie den Datenaustausch vergleichen.
 
 ## DNS-Server
 
@@ -133,7 +133,7 @@ Verwaltet typisierte DNS-Records und beantwortet simulierte Anfragen über UDP-P
 2. Record-Typ, Namen, Ziel und TTL eintragen.
 3. Für die Ziele von `MX`- und `NS`-Records passende `A`-Records bereitstellen. Bei einer Delegation kann die Adresse des nächsten Nameservers als Glue-Adresse zusammen mit dem `NS`-Record geliefert werden.
 4. Auf Clients diese DNS-Server-Adresse konfigurieren.
-5. In der DNS-Server-Anwendung den Suchtyp `A`, `MX` oder `NS` wählen und die Abfrage starten. `host` und `nslookup` in CMD prüfen weiterhin die normale Hostname-zu-Adresse-Auflösung.
+5. In der DNS-Server-Anwendung den Suchtyp `A`, `MX` oder `NS` wählen und die Abfrage starten. `host` und `nslookup` in der Befehlszeile prüfen weiterhin die normale Hostname-zu-Adresse-Auflösung.
 
 **Rekursive Auflösung:** Aktiviere sie, wenn der Server Anfragen über weitere DNS-Server verfolgen soll. Optional kann ein weiterleitender DNS-Server angegeben werden. Ohne Forwarder folgt der Resolver erreichbaren `NS`-Verweisen, verwendet mitgelieferte Glue-Adressen und speichert Antworten bis zum Ablauf ihrer TTL im Cache.
 
@@ -157,7 +157,7 @@ Der DHCP-Server benötigt selbst eine sinnvolle feste Konfiguration. Ein vergebe
 
 Filtert eingehenden TCP-, UDP- und ICMP-Verkehr für genau dieses virtuelle Gerät. ICMP kann separat zugelassen werden; für Dienste können Protokoll-, Port- und Quellregeln definiert werden.
 
-**Lernversuch:** Zuerst Ping und Echo-Dienst ohne Filter testen. Danach ICMP oder den verwendeten Dienstport blockieren und die veränderten Ergebnisse in CMD und Paketansicht vergleichen.
+**Lernversuch:** Zuerst Ping und Echo-Dienst ohne Filter testen. Danach ICMP oder den verwendeten Dienstport blockieren und die veränderten Ergebnisse in der Befehlszeile und im Datenaustausch vergleichen.
 
 ## E-Mail-Server
 
@@ -206,4 +206,4 @@ Der Entwicklungsbericht [Eigene Anwendungen auf dem iPad: Warum wir Java-Code ni
 5. **Dienst gestartet?** Serveranwendung und Port kontrollieren.
 6. **Client korrekt?** Zieladresse, Protokoll, Port und Zugangsdaten kontrollieren.
 7. **Firewall?** Eingehende Regeln und ICMP-Freigabe prüfen.
-8. **Pakete ansehen:** Paketansicht oder `tcpdump` für den fehlgeschlagenen Schritt verwenden.
+8. **Pakete ansehen:** Datenaustausch oder `tcpdump` für den fehlgeschlagenen Schritt verwenden.

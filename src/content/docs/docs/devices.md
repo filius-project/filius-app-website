@@ -5,15 +5,15 @@ sidebar:
   order: 4
 ---
 
-Die Gerätepalette bildet die physische Topologie. Jedes Symbol hat eine andere Aufgabe und andere Anschlüsse.
+Die Geräteleiste links bildet die physische Topologie. Jedes Gerät hat eine andere Aufgabe und andere Anschlüsse. Die Symbole auf dieser Seite stammen aus dem klassischen Layout; das neue Design zeigt dieselben Geräte mit schlichteren Symbolen und Beschriftung.
 
 ## Kabelwerkzeug
 
 <img class="doc-device" src="/docs-assets/devices/cable.png" alt="Kabelwerkzeug aus Filius on iPad">
 
-Das Kabelwerkzeug verbindet zwei freie Anschlüsse.
+Das Kabelwerkzeug verbindet zwei freie Anschlüsse. Im neuen Design liegt es unten links in der Werkzeugleiste.
 
-1. Kabel auswählen.
+1. **Kabel** wählen.
 2. Erstes Gerät bzw. ersten Anschluss antippen.
 3. Zielgerät bzw. Zielanschluss antippen.
 4. Prüfen, ob die Verbindungslinie sichtbar ist.
@@ -67,7 +67,7 @@ Jedes angeschlossene Netz benötigt eine Router-Schnittstelle mit einer Adresse 
 
 **Aufgabe:** Verbindet eine LAN-Seite mit einer WAN-Seite und kann Adressübersetzung abbilden.  
 **Anschlüsse:** Festes `wan0` und `lan0`.  
-**Typischer Einsatz:** Ein internes Netz soll über eine gemeinsame äußere Adresse mit einem zweiten Netz kommunizieren; die NAT-Tabelle kann im Aktionsmodus untersucht und zurückgesetzt werden.
+**Typischer Einsatz:** Ein internes Netz soll über eine gemeinsame äußere Adresse mit einem zweiten Netz kommunizieren; die NAT-Tabelle kann im Modus „Simulieren“ untersucht und zurückgesetzt werden.
 
 Achte auf die Seiten: Das interne Netz gehört an `lan0`, das äußere Netz an `wan0`.
 
@@ -78,6 +78,8 @@ Achte auf die Seiten: Das interne Netz gehört an `lan0`, das äußere Netz an `
 **Aufgabe:** Bildet eine deterministische Punkt-zu-Punkt-Verbindung zwischen zwei getrennt gezeichneten Stellen der Topologie.  
 **Anschluss:** `remote0`  
 **Konfiguration:** Beide Remote Links aktivieren und dieselbe eindeutige Paar-ID vergeben.
+
+In Filius on iPad 2.0 lassen sich Remote Links nur **innerhalb eines Projekts** koppeln. Die Verbindung **Anderes iPad** über das lokale Netz ist noch nicht verfügbar; siehe [Kompatibilität](../compatibility/).
 
 Statusanzeigen unterscheiden nicht verbunden, aktiv, mehrdeutig und deaktiviert. Genau zwei aktivierte Links mit derselben Paar-ID bilden ein Paar. Es werden dabei keine echten Host-Netzwerk-Sockets geöffnet.
 

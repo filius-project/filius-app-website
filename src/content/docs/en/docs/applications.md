@@ -5,30 +5,30 @@ sidebar:
   order: 8
 ---
 
-Virtual PCs and notebooks have their own desktop and **Software Installation** area. Applications are installed per device, so client and server roles must be assigned deliberately.
+Virtual PCs and notebooks have their own desktop and a **Software** app for installing programs. Applications are installed per device, so client and server roles must be assigned deliberately.
 
-<img class="doc-screenshot" src="/docs-assets/interface/runtime-device.png" alt="Virtual desktop with installed applications in Filius on iPad" loading="eager">
+<img class="doc-screenshot doc-screenshot--portrait" src="/docs-assets/v2/en/software.jpg" alt="The Software app on a virtual notebook, with Discover, Clients, Servers, Tools, and Installed in the sidebar" loading="eager">
 
 ## Install or remove an application
 
-1. Finish and address the network in design mode.
-2. Start action mode.
-3. Tap a PC or notebook.
-4. Open **Software Installation** or the Installer menu.
-5. Install the required application. Its icon appears on the virtual desktop.
+1. Finish and address the network in Design mode.
+2. Switch to **Simulate**.
+3. Tap a PC or notebook to open its computer view.
+4. Open **Software** in the Dock.
+5. Browse **Discover**, **Clients**, **Servers**, or **Tools**, and tap **Get** next to the application. Its icon appears in the Dock.
 6. Tap the application, configure it, and start it.
 
-Removing an application removes its launcher from that virtual desktop. Save the project before substantial changes.
+**Installed** lists everything on this device. Tap **Uninstall** there, or touch and hold an application, to remove it. Save the project before substantial changes.
 
 :::note
 Not every application belongs on every device. A web experiment needs a web server on one device and a web browser on another. Email requires at least an email server and correctly configured clients.
 :::
 
-## CMD
+## Command line
 
-<img class="doc-app-icon" src="/docs-assets/applications/cmd.png" alt="CMD icon">
+<img class="doc-app-icon" src="/docs-assets/applications/cmd.png" alt="Command line icon">
 
-The command shell combines network diagnostics with the virtual file system. It is the primary troubleshooting tool.
+The **Command line** (called CMD in earlier versions) combines network diagnostics with the virtual file system. It is the primary troubleshooting tool.
 
 | Group                     | Commands and purpose                                          |
 | ------------------------- | ------------------------------------------------------------- |
@@ -46,7 +46,7 @@ The command shell combines network diagnostics with the virtual file system. It 
 
 Browses the selected device’s virtual file system. These directories and files are part of the simulation, not the iPad’s real Files app.
 
-**Use it to:** inspect results from the text editor, web server, email, or Gnutella; explain directory structures; and work with the same files from CMD.
+**Use it to:** inspect results from the text editor, web server, email, or Gnutella; explain directory structures; and work with the same files from the Command line.
 
 ## Text Editor
 
@@ -54,7 +54,7 @@ Browses the selected device’s virtual file system. These directories and files
 
 Creates and edits text files in the virtual file system. Drafts can be saved or reset to their last saved state.
 
-**Use it for:** HTML pages served by the web server, text files for transfer or peer-to-peer sharing, and demonstrating that `cat` in CMD reads the same stored content.
+**Use it for:** HTML pages served by the web server, text files for transfer or peer-to-peer sharing, and demonstrating that `cat` in the Command line reads the same stored content.
 
 ## Image Viewer
 
@@ -113,7 +113,7 @@ Runs a simple service that sends received payloads back to the client. Choose a 
 
 Connects to a destination address and port over simulated TCP or UDP sockets, sends data, receives a response, and disconnects.
 
-**Typical experiment:** Start an echo server on device A; select the same protocol and port on device B; send text and compare the returned data with packet inspection.
+**Typical experiment:** Start an echo server on device A; select the same protocol and port on device B; send text and compare the returned data with the Data exchange panel.
 
 ## DNS server
 
@@ -133,7 +133,7 @@ Stores typed DNS records and answers simulated queries on UDP port `53`.
 2. Enter the record type, name, target, and TTL.
 3. Provide suitable `A` records for `MX` and `NS` targets. A delegation can include the next name server’s address as glue alongside its `NS` record.
 4. Configure clients to use that DNS server address.
-5. In the DNS Server application, select the `A`, `MX`, or `NS` lookup type and run the query. CMD `host` and `nslookup` continue to check normal hostname-to-address resolution.
+5. In the DNS Server application, select the `A`, `MX`, or `NS` lookup type and run the query. The `host` and `nslookup` commands continue to check normal hostname-to-address resolution.
 
 **Recursive resolution:** Enable it when this server should follow requests through other DNS servers. You can also set an optional forwarding DNS server. Without a forwarder, the resolver follows reachable `NS` referrals, uses the supplied glue addresses, and caches answers until their TTL expires.
 
@@ -157,7 +157,7 @@ The DHCP server itself needs a sensible fixed configuration. Any advertised gate
 
 Filters inbound TCP, UDP, and ICMP traffic for this virtual device. ICMP can be allowed separately, and service rules can specify protocol, port, and source.
 
-**Learning experiment:** Verify ping and an echo service without filtering. Then block ICMP or the selected service port and compare the changed results in CMD and packet inspection.
+**Learning experiment:** Verify ping and an echo service without filtering. Then block ICMP or the selected service port and compare the changed results in the Command line and the Data exchange panel.
 
 ## Email server
 
@@ -206,4 +206,4 @@ The development article [Custom applications on iPad: why we do not simply run t
 5. **Service running?** Check the server application and port.
 6. **Client correct?** Check destination, protocol, port, and credentials.
 7. **Firewall?** Check inbound rules and ICMP permission.
-8. **Inspect packets:** Use packet inspection or `tcpdump` around the failing step.
+8. **Inspect packets:** Use the Data exchange panel or `tcpdump` around the failing step.

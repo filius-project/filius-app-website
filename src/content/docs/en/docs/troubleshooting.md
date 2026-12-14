@@ -18,7 +18,7 @@ Check cable state, unique addresses, network prefix, router and routes for separ
 
 ## An application is missing
 
-Open the virtual device’s software manager and verify installation. Some applications also require valid network configuration or a running server.
+Open the **Software** app in the device’s Dock and check **Installed**. Some applications also require valid network configuration or a running server.
 
 ## Ask for help
 

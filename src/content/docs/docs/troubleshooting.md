@@ -25,7 +25,7 @@ Prüfe:
 
 ## Anwendung ist nicht sichtbar
 
-Öffne die Softwareverwaltung des virtuellen Geräts und prüfe, ob die Anwendung installiert ist. Manche Anwendungen benötigen zusätzlich eine gültige Netzkonfiguration oder einen gestarteten Serverdienst.
+Öffne im Dock des virtuellen Geräts die App **Software** und prüfe unter **Installiert**, ob die Anwendung vorhanden ist. Manche Anwendungen benötigen zusätzlich eine gültige Netzkonfiguration oder einen gestarteten Serverdienst.
 
 ## Supportanfrage
 

@@ -1,101 +1,130 @@
 ---
 title: Interface et commandes
-description: Toutes les zones de l’app, les commandes, les modes, la zone de travail et les inspecteurs en détail.
+description: L’interface de la version 2.0 avec ses barres, ses modes, la zone de travail, la loupe des couches, l’inspecteur et la vue ordinateur.
 sidebar:
   order: 3
 ---
 
-Cette page explique les éléments visibles de **Filius on iPad**. Les noms correspondent à l’affichage iPad normal. En Split View ou dans une fenêtre étroite, plusieurs commandes sont regroupées dans des menus compacts.
+Cette page explique les éléments visibles de **Filius on iPad 2.0**. Les noms correspondent à une fenêtre iPad en plein écran. En Split View ou dans une fenêtre étroite, les barres s’empilent et certaines commandes passent dans des menus.
 
-<img class="doc-screenshot" src="/docs-assets/interface/empty-project.png" alt="Projet Filius on iPad vide avec barre d’outils en haut, palette d’appareils à gauche et zone de conception" loading="eager">
+<img class="doc-screenshot doc-screenshot--portrait" src="/docs-assets/v2/fr/ip-lens.jpg" alt="Filius on iPad 2.0 avec le sélecteur de mode en haut, la barre d’appareils à gauche et la loupe IP qui colore chaque réseau" loading="eager">
 
-## Barre d’outils supérieure
+Chaque bouton porte un libellé sous son icône, car l’iPad n’affiche pas d’info-bulles au survol.
 
-| Icône                                                                                            | Élément                | Fonction                                                                                                    |
-| ------------------------------------------------------------------------------------------------ | ---------------------- | ----------------------------------------------------------------------------------------------------------- |
-| <img class="doc-icon" src="/docs-assets/modes/new.png" alt="Icône Nouveau">                      | **Nouveau**            | Commence un projet vide. Enregistrez d’abord les modifications non sauvegardées.                            |
-| <img class="doc-icon" src="/docs-assets/modes/open.png" alt="Icône Ouvrir">                      | **Ouvrir**             | Importe un projet depuis l’app Fichiers, y compris les fichiers `.fls` pris en charge.                      |
-| <img class="doc-icon" src="/docs-assets/modes/save.png" alt="Icône Enregistrer">                 | **Enregistrer**        | Écrit le projet actuel dans un fichier qui peut être partagé ou rouvert.                                    |
-| <img class="doc-icon" src="/docs-assets/modes/design.png" alt="Icône mode conception">           | **Mode conception**    | Placer les appareils, tracer les câbles et modifier les réglages réseau.                                    |
-| <img class="doc-icon" src="/docs-assets/modes/simulation.png" alt="Icône mode action">           | **Mode action**        | Démarre la simulation et rend les ordinateurs virtuels et leurs applications utilisables.                   |
-| <img class="doc-icon" src="/docs-assets/modes/documentation.png" alt="Icône mode documentation"> | **Mode documentation** | Ajoute du texte et des rectangles et exporte la documentation du projet.                                    |
-| <img class="doc-icon" src="/docs-assets/modes/help.png" alt="Icône Aide">                        | **Aide**               | Ouvre l’aide contextuelle intégrée.                                                                         |
-| <img class="doc-icon" src="/docs-assets/modes/information.png" alt="Icône Information">          | **Information**        | Affiche le produit, la version et les licences.                                                             |
-| `•••`                                                                                            | **Plus**               | Contient Annuler, Rétablir, Réglages et, si activé, le générateur expérimental d’applications de protocole. |
+## Barre du haut
+
+La barre du haut flotte au-dessus de la zone de travail. Elle comporte trois parties.
+
+**Projet (à gauche).** **Appareils** affiche ou masque la barre d’appareils. À côté figurent le nom du projet et le nombre d’appareils. Pendant une simulation, l’horloge de simulation s’affiche à la place.
+
+**Sélecteur de mode (au centre).** Il bascule entre les trois modes :
+
+| Mode           | À quoi il sert                                                                                |
+| -------------- | --------------------------------------------------------------------------------------------- |
+| **Conception** | Placer les appareils, tracer les câbles et modifier les réglages réseau.                      |
+| **Simuler**    | Démarre la simulation. Les ordinateurs virtuels et leurs applications deviennent utilisables. |
+| **Documenter** | Ajoute du texte et des rectangles au schéma et l’exporte en image ou en PDF.                  |
+
+**Outils (à droite).** Les boutons changent selon le mode :
+
+- En **Conception** : **Supprimer**, **Annuler**, **Rétablir** et **Zoom**. Zoom affiche l’échelle actuelle ; touchez-le pour revenir à 100 %.
+- En **Simuler** : **Pause**, **Vitesse**, **Réinitialiser**, **Échanges de données** et **Perdre les paquets**.
+- Toujours : **Partager** et **Plus**.
+
+### Le menu Plus
+
+**Plus** (`•••`) contient :
+
+- **Nouveau**, **Ouvrir** et **Enregistrer**,
+- **Exporter** : le projet Filius (`.fls`), une image (PNG), un document PDF ou le rapport détaillé,
+- le générateur expérimental d’applications de protocole, s’il est activé dans les réglages,
+- **Réglages**, **Aide** et **Informations**.
 
 ### Vitesse de simulation
 
-Le curseur en pourcentage contrôle le temps virtuel et le délai par connexion. Une valeur basse facilite l’observation des paquets ; une valeur élevée accélère les expériences longues. Il ne modifie **pas** la vitesse du vrai Wi-Fi ou d’Internet sur l’iPad.
+**Vitesse** règle en pourcentage le temps virtuel et le délai par connexion. Une valeur basse rend les séquences de paquets plus faciles à suivre ; une valeur haute termine plus vite les longues expériences. Elle ne modifie **pas** la vitesse du vrai Wi-Fi ou d’Internet.
 
 :::tip
-Utilisez une vitesse lente pour commenter les paquets en classe, puis augmentez-la une fois la configuration validée.
+Simulez lentement pendant la discussion des paquets en classe. Augmentez la vitesse une fois la configuration vérifiée.
 :::
 
-## Palette des appareils
+## Barre d’appareils et barre d’outils
 
-La palette de gauche contient l’outil câble, le PC, le portable, le switch, la passerelle, le routeur et Remote Link. L’outil de sélection se trouve en bas.
+La barre à gauche contient PC, Ordinateur portable, Commutateur, Routeur, Passerelle et Lien distant (Remote Link). Faites glisser un appareil sur la zone de travail, ou touchez-le puis touchez la zone de travail.
 
-<img class="doc-screenshot doc-screenshot--palette" src="/docs-assets/interface/device-palette.png" alt="Palette de Filius on iPad avec câble, PC, portable, switch, passerelle, routeur et Remote Link" loading="lazy">
-
-- **Toucher :** activer un outil, puis toucher la zone de travail.
-- **Faire glisser :** déplacer directement un appareil de la palette vers sa position.
-- **Sélectionner :** marquer un appareil ou un câble existant pour modifier ses propriétés.
-- **Affichage étroit :** la palette devient une rangée horizontale compacte.
-
-Chaque élément est décrit sur la page [Appareils et connexions](../devices/).
+La petite barre d’outils en bas à gauche bascule entre **Sélectionner** et **Câble**. Chaque appareil est décrit dans [Appareils et connexions](../devices/).
 
 ## Zone de travail
 
-La grande zone centrale représente le schéma du réseau.
+La grande zone centrale est le schéma du réseau.
 
-- Les appareils peuvent être déplacés et réorganisés.
-- Les lignes représentent les connexions physiques entre les ports.
-- Un élément sélectionné est visuellement mis en évidence.
-- Touchez une zone vide pour annuler la sélection.
-- En mode documentation, les textes et rectangles apparaissent au-dessus du réseau.
+- Les appareils se déplacent ; les câbles restent connectés.
+- Pincez pour zoomer. Faites glisser sur un espace vide pour déplacer la vue.
+- Les lignes représentent les câbles entre les ports.
+- Un appareil sélectionné reçoit un contour coloré.
+- Touchez un espace vide pour annuler la sélection.
+- En mode Documenter, le texte et les rectangles apparaissent au-dessus du réseau.
 
-Une disposition claire — terminaux à l’extérieur, switches au centre et routeurs entre les sous-réseaux — facilite l’explication et le dépannage.
+Une disposition claire, avec les terminaux à l’extérieur, les commutateurs au centre et les routeurs entre les sous-réseaux, facilite l’explication et le dépannage.
 
-## Configuration de l’appareil et inspecteur
+## Loupe des couches
 
-La sélection d’un appareil affiche les réglages disponibles pour ce type. Selon l’appareil :
+La barre de loupe en bas de la zone de travail affiche une couche réseau à la fois au-dessus du schéma :
 
-- nom affiché et position,
-- ports physiques et occupation,
-- adresse IPv4 et masque par interface,
-- passerelle par défaut,
-- interfaces supplémentaires et routage d’un routeur,
-- côtés WAN et LAN d’une passerelle,
-- identifiant de paire et état d’un Remote Link.
+| Loupe          | Ce que vous voyez                                                                    |
+| -------------- | ------------------------------------------------------------------------------------ |
+| **Désactivée** | Le schéma normal.                                                                    |
+| **L1 Câbles**  | Combien de ports de chaque appareil sont branchés.                                   |
+| **L2 MAC**     | Les adresses MAC. Les commutateurs travaillent sur cette couche.                     |
+| **L3 IP**      | Les adresses IP. Chaque réseau a sa propre couleur ; le routeur se trouve entre eux. |
+| **L4 Ports**   | Les ports sur lesquels les services attendent.                                       |
+| **L7 Applis**  | Les applications installées.                                                         |
 
-Les modifications logiques se font en mode conception. Pendant le mode action, l’app privilégie l’état d’exécution, les applications et les diagnostics.
+Une courte explication de la couche choisie apparaît en haut à droite. Un petit badge sur chaque appareil indique la couche la plus haute sur laquelle il travaille ; les appareils qui n’atteignent pas la couche choisie passent en gris. La loupe est désactivée dans les nouveaux projets. Elle fonctionne en Conception et en Simuler.
 
-## Les trois modes de travail
+## Inspecteur
 
-### Mode conception
+En Conception, sélectionnez un appareil pour ouvrir l’inspecteur à droite. Selon l’appareil, il affiche :
 
-<img class="doc-icon doc-icon--large" src="/docs-assets/modes/design.png" alt="Mode conception">
+- le nom et l’étiquette de l’appareil,
+- les ports et leur occupation,
+- l’adresse IPv4 et le masque par interface,
+- la passerelle par défaut et DHCP,
+- les interfaces supplémentaires, routes et transmissions d’un routeur,
+- les côtés WAN et LAN d’une passerelle,
+- les réglages d’association d’un Remote Link.
 
-Construisez le réseau ici. Les fichiers de projet, appareils, connexions et adresses ne peuvent être modifiés que lorsque la simulation est arrêtée.
+Les modifications s’appliquent immédiatement. Il n’y a pas de bouton Enregistrer ou Annuler ; **Annuler** dans la barre du haut revient sur une modification.
 
-### Mode action
+## Vue ordinateur
 
-<img class="doc-icon doc-icon--large" src="/docs-assets/modes/simulation.png" alt="Mode action">
+En mode Simuler, touchez un PC ou un portable pour ouvrir sa vue ordinateur. Elle ressemble à un bureau de Mac :
 
-Le démarrage valide la configuration et crée l’environnement réseau virtuel. Touchez un PC ou un portable pour ouvrir son bureau et ses applications installées.
+<img class="doc-screenshot doc-screenshot--portrait" src="/docs-assets/v2/fr/desktop.jpg" alt="Vue ordinateur d’un portable avec une barre de menus, un widget réseau, des fichiers sur le bureau et un Dock avec des applications légendées" loading="lazy">
 
-<img class="doc-screenshot" src="/docs-assets/interface/runtime-device.png" alt="Ordinateur virtuel en mode action avec son bureau et une fenêtre d’application" loading="lazy">
+- La barre du haut indique l’appareil et son adresse IP, et bascule entre **Bureau**, **Échanges de données** et **Réseau**. **Terminé** ferme la vue.
+- Une barre de menus affiche l’application active.
+- Un widget réseau sur le bureau indique l’adresse IP, le masque, la passerelle et le serveur DNS.
+- Le **Dock** en bas contient les applications installées, l’app **Logiciels** et **Échanges de données**.
 
-### Mode documentation
+Les commutateurs, routeurs et passerelles affichent plutôt leur état, leurs interfaces, la transmission ou la table NAT.
 
-<img class="doc-icon doc-icon--large" src="/docs-assets/modes/documentation.png" alt="Mode documentation">
+## Échanges de données
 
-Ajoutez des textes explicatifs et des rectangles au schéma, puis exportez le résultat en PNG ou PDF. Les appareils restent visibles mais ne sont pas configurés techniquement dans ce mode.
+Pendant une simulation, **Échanges de données** ouvre un panneau avec les paquets d’un appareil :
 
-## Vue des paquets et protocoles
+<img class="doc-screenshot doc-screenshot--portrait" src="/docs-assets/v2/fr/data-exchange.jpg" alt="Panneau Échanges de données avec une chronologie de paquets et un paquet ARP affiché en enveloppes imbriquées" loading="lazy">
 
-Pendant la simulation, Filius on iPad enregistre des événements attribuables. L’inspection sépare un paquet en couches et affiche notamment les appareils participants, le protocole et le temps virtuel.
+- Choisissez l’appareil en haut à gauche, et **Chronologie** ou **Liste** en haut à droite.
+- Filtrez par couche (**Ethernet**, **IP**, **TCP · UDP**, **Applications**) ou saisissez un filtre comme `tcp 192.168.0.2:49152 <-> 192.168.0.3:80`.
+- Touchez la chronologie ou faites-y glisser le doigt pour choisir un paquet. Il s’ouvre en enveloppes imbriquées : trame Ethernet, paquet IP, segment TCP ou datagramme UDP, et données de l’application.
+- **Afficher le trajet** met en évidence les câbles empruntés par le paquet.
+- **Exporter** enregistre la capture en texte. **Vider les tables** la vide.
 
-<img class="doc-screenshot" src="/docs-assets/interface/packet-viewer.png" alt="Inspecteur de paquets de Filius on iPad avec couches et détails de protocole" loading="lazy">
+Ouvrez ce panneau après un `ping`, une expérience DNS, HTTP, e-mail ou client/serveur pour expliquer non seulement le résultat, mais aussi le trajet dans le réseau.
 
-Ouvrez cette vue après des essais `ping`, DNS, HTTP, e-mail ou client/serveur pour expliquer non seulement le résultat, mais aussi le trajet dans le réseau simulé.
+## Apparence et disposition classique
+
+Filius on iPad suit l’apparence claire ou sombre de l’iPad et les tailles de texte Dynamic Type.
+
+**Réglages › Apparence › Disposition classique** rétablit l’interface de la version 1.0, avec la barre de menus et la palette d’appareils à gauche. C’est utile pour les classes dont les fiches montrent les anciens écrans. Les projets ne sont pas modifiés ; vous pouvez revenir en arrière à tout moment.
