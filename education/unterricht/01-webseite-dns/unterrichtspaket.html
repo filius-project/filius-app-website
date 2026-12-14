@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <title>
+      Unterrichtspaket 1: Wie kommt die Webseite auf mein iPad? – Filius for
+      iPad
+    </title>
+    <link rel="stylesheet" href="../../schulen/print.css" />
+  </head>
+  <body>
+    <header class="doc">
+      <span class="brand">Filius for iPad · Unterrichtspaket 1</span
+      ><span class="meta"
+        >Informatik Sek. II / Klasse 10 · 2 Doppelstunden · CC BY-SA 4.0</span
+      >
+    </header>
+
+    <h1>Wie kommt die Webseite auf mein iPad?</h1>
+    <p class="lede">
+      Du baust das Netz einer Schule und eines kleinen Rechenzentrums,
+      verbindest beide über einen Router und rufst eine Webseite über ihren
+      Namen auf. Unterwegs schaust du dir mit der Lupe und dem Datenaustausch
+      an, was im Netz passiert.
+    </p>
+
+    <div class="box">
+      <b>So arbeitest du:</b> Oben in Filius wechselst du zwischen
+      <b>Entwurf</b> (bauen und einstellen) und
+      <b>Simulieren</b> (ausprobieren). Ein Gerät stellst du im Entwurf ein,
+      indem du es antippst; rechts öffnet sich der <b>Inspektor</b>. Speichere
+      nach jedem Teil über <b>Mehr › Speichern</b> als
+      <code>webseite-dein-name.fls</code>.
+    </div>
+
+    <h2>Teil A: Das Schulnetz</h2>
+    <div class="task">
+      <b class="n">A1</b> Lege ein neues Projekt an. Ziehe einen <b>Switch</b>,
+      ein <b>Notebook</b> und einen <b>Rechner</b> auf die Arbeitsfläche.
+      Verbinde beide Geräte mit dem Werkzeug <b>Kabel</b> (unten links) mit dem
+      Switch.
+    </div>
+    <div class="task">
+      <b class="n">A2</b> Stelle im Inspektor ein:
+      <table>
+        <tr>
+          <th>Gerät</th>
+          <th>Name</th>
+          <th>IP-Adresse</th>
+          <th>Subnetzmaske</th>
+        </tr>
+        <tr>
+          <td>Notebook</td>
+          <td>Laptop Ada</td>
+          <td>192.168.10.11</td>
+          <td>255.255.255.0</td>
+        </tr>
+        <tr>
+          <td>Rechner</td>
+          <td>PC Ben</td>
+          <td>192.168.10.12</td>
+          <td>255.255.255.0</td>
+        </tr>
+      </table>
+    </div>
+    <div class="task">
+      <b class="n">A3</b> Wechsle zu <b>Simulieren</b>. Tippe auf
+      <i>Laptop Ada</i>, öffne die App <b>Software</b> im Dock und lade die
+      <b>Befehlszeile</b>. Gib <code>ping 192.168.10.12</code> ein. Was
+      antwortet PC Ben?
+      <div class="write"></div>
+    </div>
+
+    <h2>Teil B: Ein zweites Netz und ein Router</h2>
+    <div class="task">
+      <b class="n">B1</b> Zurück im Entwurf: Baue rechts daneben ein zweites
+      Netz mit einem <b>Switch</b> und zwei <b>Rechnern</b> („Webserver“ und
+      „DNS-Server“). Setze einen <b>Vermittlungsrechner</b> (Router) zwischen
+      beide Switches. Er braucht zwei Schnittstellen, eine pro Netz: Füge im
+      Inspektor eine zweite Schnittstelle hinzu.
+    </div>
+    <div class="task">
+      <b class="n">B2</b> Trage ein:
+      <table>
+        <tr>
+          <th>Gerät</th>
+          <th>IP-Adresse</th>
+          <th>Subnetzmaske</th>
+          <th>Gateway</th>
+        </tr>
+        <tr>
+          <td>Webserver</td>
+          <td>10.0.20.80</td>
+          <td>255.255.255.0</td>
+          <td>10.0.20.1</td>
+        </tr>
+        <tr>
+          <td>DNS-Server</td>
+          <td>10.0.20.53</td>
+          <td>255.255.255.0</td>
+          <td>10.0.20.1</td>
+        </tr>
+        <tr>
+          <td>Router, Seite Schule</td>
+          <td>192.168.10.1</td>
+          <td>255.255.255.0</td>
+          <td>–</td>
+        </tr>
+        <tr>
+          <td>Router, Seite Rechenzentrum</td>
+          <td>10.0.20.1</td>
+          <td>255.255.255.0</td>
+          <td>–</td>
+        </tr>
+      </table>
+      Trage bei Laptop Ada und PC Ben das Gateway <code>192.168.10.1</code> ein.
+    </div>
+    <div class="task">
+      <b class="n">B3</b> Schalte unten die Lupe <b>L3 IP</b> ein. Welche Farben
+      haben die beiden Netze, und wo liegt der Router?
+      <div class="write"></div>
+    </div>
+    <div class="task">
+      <b class="n">B4</b> Simuliere und pinge von Laptop Ada aus
+      <code>10.0.20.80</code>. Lösche danach bei Ada das Gateway und pinge noch
+      einmal. Erkläre den Unterschied in einem Satz.
+      <div class="write"></div>
+      <div class="write"></div>
+    </div>
+
+    <h2 class="pagebreak">Teil C: Eine Webseite abrufen</h2>
+    <div class="task">
+      <b class="n">C1</b> Installiere beim Simulieren auf dem
+      <i>Webserver</i> die App <b>Webserver</b> und starte den Dienst. Öffne mit
+      dem <b>Texteditor</b> die Startseite <code>index.html</code> im
+      Dokumentenstamm des Webservers (gibt es sie noch nicht, lege sie an) und
+      schreibe deinen Namen in die Überschrift.
+    </div>
+    <div class="task">
+      <b class="n">C2</b> Installiere auf <i>Laptop Ada</i> den
+      <b>Webbrowser</b> und rufe <code>http://10.0.20.80</code> auf. Siehst du
+      deine Seite?
+    </div>
+    <div class="task">
+      <b class="n">C3</b> Öffne <b>Datenaustausch</b> für Laptop Ada. Suche die
+      Pakete zum Webserver.
+      <ol>
+        <li>
+          An welchen Port schickt Ada ihre Anfrage?
+          <span class="write" style="display: inline-block; width: 40%"></span>
+        </li>
+        <li>
+          Welches Transportprotokoll wird verwendet?
+          <span class="write" style="display: inline-block; width: 40%"></span>
+        </li>
+        <li>
+          Tippe ein Paket an und dann <b>Weg zeigen</b>. Über welche Geräte
+          läuft es?
+          <div class="write"></div>
+        </li>
+      </ol>
+    </div>
+
+    <h2>Teil D: Namen statt Nummern</h2>
+    <div class="task">
+      <b class="n">D1</b> Installiere auf dem <i>DNS-Server</i> die App
+      <b>DNS-Server</b>. Lege einen Eintrag vom Typ <code>A</code> an:
+      <code>www.klasse.test</code> → <code>10.0.20.80</code>. Starte den Dienst.
+    </div>
+    <div class="task">
+      <b class="n">D2</b> Trage im Entwurf bei Laptop Ada und PC Ben den
+      DNS-Server <code>10.0.20.53</code> ein. Rufe dann im Browser
+      <code>http://www.klasse.test</code> auf.
+    </div>
+    <div class="task">
+      <b class="n">D3</b> Prüfe in der Befehlszeile mit
+      <code>host www.klasse.test</code>. Suche im Datenaustausch die
+      DNS-Anfrage. Welches Protokoll und welcher Port?
+      <div class="write"></div>
+    </div>
+    <div class="task">
+      <b class="n">D4</b> Bringe die Schritte in die richtige Reihenfolge (1–5):
+      <br />
+      __ Der Webserver schickt die Seite zurück. &nbsp; __ Ada fragt den
+      DNS-Server nach der Adresse. &nbsp; __ Der Router leitet das Paket ins
+      andere Netz weiter. &nbsp; __ Ada baut eine TCP-Verbindung zu Port 80 auf.
+      &nbsp; __ Der DNS-Server antwortet mit 10.0.20.80.
+    </div>
+
+    <h2>Zum Weiterdenken</h2>
+    <ol>
+      <li>
+        Warum funktioniert <code>ping 10.0.20.80</code>, wenn der DNS-Server
+        ausfällt, die Adresse <code>www.klasse.test</code> aber nicht?
+      </li>
+      <li>
+        Dein echtes iPad hat zu Hause eine Adresse wie 192.168.178.23. Welches
+        Gerät ist dort der „Vermittlungsrechner“?
+      </li>
+    </ol>
+
+    <h1 class="pagebreak" style="font-size: 16pt">Hinweise für Lehrkräfte</h1>
+    <table>
+      <tr>
+        <th style="width: 26%">Lernziele</th>
+        <td>
+          Die Lernenden konfigurieren IP-Adresse, Subnetzmaske, Gateway und
+          DNS-Server, erklären die Aufgabe von Switch, Router und DNS und
+          beschreiben den Weg einer HTTP-Anfrage durch zwei Netze.
+        </td>
+      </tr>
+      <tr>
+        <th>Einordnung</th>
+        <td>
+          Sek. II Informatik, Themenfeld Rechnernetze / Internet
+          (Bildungsstandards Informatik Sek. II: Informatiksysteme,
+          Kommunikation und Kooperation). Auch für Klasse 9/10 mit Teil A–C.
+        </td>
+      </tr>
+      <tr>
+        <th>Zeit</th>
+        <td>DS 1: Teil A und B · DS 2: Teil C und D, Sicherung</td>
+      </tr>
+      <tr>
+        <th>Voraussetzungen</th>
+        <td>
+          iPad mit Filius for iPad 2.0 (iPadOS 17+). Kein Internet nötig. Wer
+          Arbeitsblätter mit den Bildschirmen der Java-Version nutzt:
+          Einstellungen › Darstellung › Klassisches Layout.
+        </td>
+      </tr>
+    </table>
+
+    <h2>Lösungen</h2>
+    <ul>
+      <li>
+        <b>A3:</b> Vier Antworten von 192.168.10.12 (ICMP Echo Reply). Vorher
+        erscheint im Datenaustausch eine ARP-Anfrage.
+      </li>
+      <li>
+        <b>B3:</b> Jedes Netz erhält eine eigene Farbe; der Router liegt mit je
+        einer Schnittstelle in beiden Netzen.
+      </li>
+      <li>
+        <b>B4:</b> Mit Gateway: Antwort. Ohne Gateway: keine Antwort, weil Ada
+        nicht weiß, wohin sie Pakete für ein fremdes Netz schicken soll.
+      </li>
+      <li>
+        <b>C3:</b> Port 80, TCP. Weg: Laptop Ada → Switch → Router → Switch →
+        Webserver.
+      </li>
+      <li><b>D3:</b> UDP, Port 53.</li>
+      <li>
+        <b>D4:</b> 1 DNS-Anfrage, 2 DNS-Antwort, 3 TCP-Verbindung zu Port 80, 4
+        Router leitet weiter, 5 Seite kommt zurück. (3 und 4 sind auch umgekehrt
+        vertretbar, da schon die DNS-Anfrage über den Router läuft.)
+      </li>
+      <li>
+        <b>Weiterdenken:</b> 1. Ping nutzt die Adresse direkt, der Name braucht
+        DNS. 2. Der Heimrouter (zum Beispiel die Fritzbox).
+      </li>
+    </ul>
+
+    <h2>Typische Fehler</h2>
+    <table>
+      <tr>
+        <th>Beobachtung</th>
+        <th>Ursache</th>
+      </tr>
+      <tr>
+        <td>Ping im eigenen Netz geht nicht</td>
+        <td>
+          Kabel fehlt (Lupe L1) oder Tippfehler in Adresse/Maske (Lupe L3)
+        </td>
+      </tr>
+      <tr>
+        <td>Ping ins andere Netz geht nicht</td>
+        <td>
+          Gateway fehlt bei Client <i>oder</i> Server; Router-Schnittstelle im
+          falschen Netz
+        </td>
+      </tr>
+      <tr>
+        <td>IP geht, Name nicht</td>
+        <td>
+          DNS-Server beim Client nicht eingetragen oder Dienst nicht gestartet
+        </td>
+      </tr>
+      <tr>
+        <td>Browser zeigt nichts</td>
+        <td>Webserver-Dienst nicht gestartet</td>
+      </tr>
+    </table>
+
+    <h2>Differenzierung</h2>
+    <ul>
+      <li>
+        Schneller fertig: zweiten Webserver <code>schule.klasse.test</code> mit
+        eigener Seite einrichten.
+      </li>
+      <li>
+        Mehr Unterstützung: Teil A und B als vorbereitete Projektdatei austeilen
+        (Lehrkraft baut sie einmal und speichert über Mehr › Exportieren ›
+        Filius-Projekt).
+      </li>
+      <li>
+        Vertiefung: Tempo senken und im Datenaustausch den TCP-Verbindungsaufbau
+        (SYN, SYN-ACK, ACK) suchen.
+      </li>
+    </ul>
+
+    <footer class="doc">
+      Filius for iPad · filius.app/material · Dieses Material steht unter CC
+      BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0/deed.de). Namensnennung:
+      Bitmeadow / Filius for iPad. Alle Namen und Adressen sind ausgedacht.
+    </footer>
+  </body>
+</html>

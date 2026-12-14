@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <title>Filius for iPad – Datenschutz-Infoblatt für Schulen</title>
+    <link rel="stylesheet" href="print.css" />
+  </head>
+  <body class="compact">
+    <header class="doc">
+      <span class="brand">Filius for iPad</span
+      ><span class="meta"
+        >Datenschutz-Infoblatt für Schulen · Stand: Dezember 2026 · App-Version
+        2.0</span
+      >
+    </header>
+
+    <h1>Datenschutz-Infoblatt für Schulen</h1>
+    <p class="lede">
+      Filius for iPad verarbeitet keine personenbezogenen Daten. Die App braucht
+      kein Konto, sendet nichts an Server und funktioniert vollständig offline.
+      Dieses Blatt fasst zusammen, was Schulleitung, Datenschutzbeauftragte und
+      Schul-IT dazu wissen müssen.
+    </p>
+
+    <h2>Das Wichtigste auf einen Blick</h2>
+    <table>
+      <tr>
+        <th style="width: 42%">Frage</th>
+        <th>Antwort</th>
+      </tr>
+      <tr>
+        <td>Erhebt die App personenbezogene Daten?</td>
+        <td>
+          Nein. Im App Store ist „Keine Daten erfasst“ angegeben. Die
+          Datenschutzerklärung der App (Privacy Manifest) listet keine erfassten
+          Datentypen und kein Tracking.
+        </td>
+      </tr>
+      <tr>
+        <td>Braucht man ein Konto oder eine Anmeldung?</td>
+        <td>Nein. Es gibt keine Registrierung und keine Benutzerverwaltung.</td>
+      </tr>
+      <tr>
+        <td>Braucht jedes Kind eine Apple-ID?</td>
+        <td>
+          Nein. Schulen kaufen Lizenzen in Apple School Manager und weisen sie
+          per MDM gerätebasiert zu.
+        </td>
+      </tr>
+      <tr>
+        <td>Baut die App Internetverbindungen auf?</td>
+        <td>
+          Nein. Der simulierte Netzwerkverkehr entsteht nur im Arbeitsspeicher
+          des iPads. Der simulierte Webbrowser lädt keine echten Webseiten.
+        </td>
+      </tr>
+      <tr>
+        <td>Gibt es Werbung, Analyse- oder Fremd-SDKs?</td>
+        <td>
+          Nein. Die App enthält keine Werbung, keine Analysewerkzeuge und keine
+          Bibliotheken von Drittanbietern.
+        </td>
+      </tr>
+      <tr>
+        <td>Wo liegen die Projektdateien?</td>
+        <td>
+          Lokal auf dem iPad, im Ordner, den die Nutzerin oder der Nutzer in der
+          Dateien-App wählt (zum Beispiel auf dem Gerät oder in einem von der
+          Schule verwalteten Speicher). Bitmeadow hat darauf keinen Zugriff.
+        </td>
+      </tr>
+      <tr>
+        <td>Was speichert die App selbst?</td>
+        <td>
+          Nur App-Einstellungen wie Darstellung und zuletzt verwendete Optionen,
+          lokal auf dem Gerät.
+        </td>
+      </tr>
+      <tr>
+        <td>Ist ein Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO) nötig?</td>
+        <td>
+          Nein. Bitmeadow verarbeitet keine Daten im Auftrag der Schule, weil
+          keine Daten das Gerät verlassen.
+        </td>
+      </tr>
+      <tr>
+        <td>Ist der Quellcode einsehbar?</td>
+        <td>
+          Ja. Die App ist Open Source (GPL) und auf GitHub veröffentlicht:
+          github.com/filius-project/filius-ipad
+        </td>
+      </tr>
+    </table>
+
+    <h2>Hinweise für den Unterricht</h2>
+    <ul>
+      <li>
+        Projektdateien (<code>.fls</code>) enthalten nur, was Lernende selbst
+        eintragen: Gerätenamen, Adressen, Texte. Verwenden Sie für Aufgaben
+        ausgedachte Namen statt echter Schülernamen.
+      </li>
+      <li>
+        Wenn Projektdateien über eine Lernplattform, AirDrop oder einen
+        Cloud-Speicher geteilt werden, gelten die Regeln dieses Dienstes, nicht
+        die der App.
+      </li>
+      <li>
+        Der Kauf läuft über Apple (Apple School Manager). Für diesen Vorgang
+        gelten die Bedingungen der Schule mit Apple.
+      </li>
+    </ul>
+
+    <h2>Für die Schul-IT</h2>
+    <ul>
+      <li>
+        Voraussetzung: iPadOS 17 oder neuer. Die App nutzt weder Kamera noch
+        Mikrofon, Standort, Kontakte oder Fotos.
+      </li>
+      <li>
+        Verteilung: in Apple School Manager unter „Apps und Bücher“ nach „Filius
+        for iPad“ suchen, Lizenzen erwerben, im MDM gerätebasiert zuweisen.
+      </li>
+      <li>Bundle-ID: <code>com.filius.pad</code> · Anbieter: Bitmeadow</li>
+    </ul>
+
+    <div class="box key">
+      <b>Kurz gesagt:</b> Filius for iPad ist eine reine Offline-Lernsoftware.
+      Es fließen keine Daten von Lehrkräften oder Lernenden an Bitmeadow oder
+      Dritte.
+    </div>
+
+    <footer class="doc">
+      Bitmeadow · Sören Schröder · Max-Brauer-Allee 167f · 22765 Hamburg ·
+      support@filius.app · filius.app/schools<br />Dieses Blatt ist eine
+      Information, keine Rechtsberatung. Die vollständige Datenschutzerklärung
+      steht unter filius.app/privacy.
+    </footer>
+  </body>
+</html>

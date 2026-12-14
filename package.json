@@ -21,7 +21,8 @@
     "validate:content": "node scripts/validate-content.mjs",
     "validate:secrets": "node scripts/verify-public-secret-boundary.mjs",
     "validate": "npm run format:check && npm run validate:secrets && npm run validate:content && npm run check && npm run build",
-    "build:learning": "node scripts/build-filiuspad-learning-materials.mjs"
+    "build:learning": "node scripts/build-filiuspad-learning-materials.mjs",
+    "build:school-materials": "node scripts/build-school-materials.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

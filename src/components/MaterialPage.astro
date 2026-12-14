@@ -1,0 +1,109 @@
+---
+import { localizedPath } from "../config";
+import type { Locale } from "../config";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+
+const packs = [
+  {
+    file: "/downloads/filius-ipad-unterrichtspaket-1-webseite-dns.pdf",
+    title: "Unterrichtspaket 1: Wie kommt die Webseite auf mein iPad?",
+    audience: {
+      de: "Informatik Sek. II, auch Klasse 9/10 · 2 Doppelstunden",
+      en: "Upper secondary computer science · 2 double lessons",
+      fr: "Lycée · 2 séances doubles",
+    },
+    summary: {
+      de: "Schulnetz und Rechenzentrum aufbauen, mit einem Router verbinden, Webserver und DNS einrichten und den Weg einer HTTP-Anfrage im Datenaustausch verfolgen. Mit Lösungen, typischen Fehlern und Differenzierung.",
+      en: "Build a school network and a small data centre, connect them with a router, set up a web server and DNS, and follow an HTTP request in the data exchange panel. Includes solutions and common mistakes.",
+      fr: "Construire un réseau d’établissement et un petit centre de données, les relier par un routeur, configurer un serveur web et un DNS, puis suivre une requête HTTP. Avec solutions.",
+    },
+  },
+  {
+    file: "/downloads/filius-ipad-unterrichtspaket-2-lf3-subnetze.pdf",
+    title: "Unterrichtspaket 2: Lernsituation Steuerbüro Kranich",
+    audience: {
+      de: "IT-Berufe, Lernfeld 3 · ca. 8 Unterrichtsstunden",
+      en: "Vocational IT training · about 8 lessons",
+      fr: "Formation professionnelle · environ 8 heures",
+    },
+    summary: {
+      de: "Handlungsorientierte Lernsituation: ein /24-Netz in vier /26-Subnetze teilen, Adressplan erstellen, Netz mit Router aufbauen, Testprotokoll führen, Fehler suchen und einen Netzplan als PDF exportieren. Mit Lösungen und Erweiterung für Lernfeld 9.",
+      en: "A project-based scenario: split a /24 into four /26 subnets, write an address plan, build the network with a router, log tests, troubleshoot and export a network diagram as PDF. Includes solutions.",
+      fr: "Situation professionnelle : découper un /24 en quatre /26, établir un plan d’adressage, construire le réseau, tester, dépanner et exporter un schéma en PDF. Avec solutions.",
+    },
+  },
+];
+
+const text = {
+  de: {
+    eyebrow: "Unterrichtsmaterial",
+    title: "Kostenloses Material für Filius for iPad",
+    lede: "Arbeitsblätter mit Hinweisen und Lösungen für Lehrkräfte. Frei nutzbar und veränderbar unter CC BY-SA 4.0.",
+    download: "PDF herunterladen",
+    note: "Alle Namen, Firmen und Adressen sind ausgedacht. Die Aufgaben beginnen mit einem leeren Projekt; Lernende brauchen keine vorbereiteten Dateien.",
+    feedback: "Material im Einsatz getestet, einen Fehler gefunden oder eigenes Material, das hier stehen sollte? Schreiben Sie an support@filius.app.",
+    schools: "Informationen für Schulen",
+  },
+  en: {
+    eyebrow: "Teaching material",
+    title: "Free material for Filius for iPad",
+    lede: "Worksheets with teacher notes and solutions, free to use and adapt under CC BY-SA 4.0. The material is currently available in German only.",
+    download: "Download PDF (German)",
+    note: "All names, companies and addresses are made up. Tasks start from an empty project, so students need no prepared files.",
+    feedback: "Used it in class, found a mistake, or have material that should be listed here? Write to support@filius.app.",
+    schools: "Information for schools",
+  },
+  fr: {
+    eyebrow: "Matériel pédagogique",
+    title: "Matériel gratuit pour Filius for iPad",
+    lede: "Fiches d’activités avec notes et solutions pour l’enseignant, libres sous CC BY-SA 4.0. Pour l’instant disponibles en allemand uniquement.",
+    download: "Télécharger le PDF (allemand)",
+    note: "Tous les noms et adresses sont fictifs. Les activités partent d’un projet vide.",
+    feedback: "Vous avez utilisé ce matériel, trouvé une erreur ou souhaitez proposer le vôtre ? Écrivez à support@filius.app.",
+    schools: "Informations pour les écoles",
+  },
+}[locale];
+---
+
+<section class="page-hero material-hero">
+  <div class="shell">
+    <p class="eyebrow">{text.eyebrow}</p>
+    <h1>{text.title}</h1>
+    <p class="lede">{text.lede}</p>
+  </div>
+</section>
+
+<section class="section material-section">
+  <div class="shell material-list">
+    {
+      packs.map((pack) => (
+        <article class="content-card">
+          <p class="material-audience">{pack.audience[locale]}</p>
+          <h2>{pack.title}</h2>
+          <p>{pack.summary[locale]}</p>
+          <a class="button button--primary" href={pack.file} download data-umami-event="material-download">{text.download}</a>
+        </article>
+      ))
+    }
+  </div>
+  <div class="shell material-notes">
+    <p>{text.note}</p>
+    <p>{text.feedback}</p>
+    <p><a href={localizedPath(locale, "schools")}>{text.schools} →</a></p>
+  </div>
+</section>
+
+<style>
+  .material-hero { background: var(--paper); }
+  .material-section { background: var(--canvas); }
+  .material-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .material-list h2 { font-size: 1.5rem; }
+  .material-list p { color: var(--slate); }
+  .material-audience { margin-bottom: .4rem; color: var(--red-500) !important; font-size: .85rem; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; }
+  .material-notes { margin-top: 2rem; color: var(--slate); }
+  @media (max-width: 48rem) { .material-list { grid-template-columns: 1fr; } }
+</style>

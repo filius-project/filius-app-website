@@ -1,0 +1,166 @@
+---
+import { localizedPath, site } from "../config";
+import type { Locale } from "../config";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const price = site.pricing.price[locale];
+const eduPrice = site.pricing.educationPrice[locale];
+const discount = site.pricing.educationDiscount;
+const shots = ["ip-lens", "desktop", "command-line", "software", "data-exchange"];
+
+const text = {
+  de: {
+    eyebrow: "Presse",
+    title: "Pressematerial",
+    lede: "Texte, Fakten und Bilder zu Filius for iPad. Alle Bilder dürfen für Berichte über die App frei verwendet werden.",
+    aboutTitle: "Kurztext",
+    about: [
+      "Die Lernsoftware Filius ist an deutschen Schulen seit Jahren ein Standard für den Unterricht zu Rechnernetzen. Filius for iPad bringt sie auf die Tablets, die viele Schulen inzwischen statt PC-Räumen nutzen.",
+      "Schülerinnen und Schüler bauen Netzwerke aus Rechnern, Switches und Routern, vergeben IP-Adressen, richten Webserver, DNS und E-Mail ein und verfolgen jedes Datenpaket. Version 2.0 bringt eine neue iPad-Oberfläche mit einer Schichtenlupe, die zeigt, was im Netz gerade passiert, einen Bereich für den Datenaustausch und einen Dunkelmodus. Vorhandene Filius-Projekte (.fls) lassen sich öffnen und weiterbearbeiten.",
+      "Die App sammelt keine Daten, braucht kein Konto und funktioniert offline. Schulen kaufen sie über Apple School Manager und verteilen sie per MDM auf Geräte ohne Apple-ID.",
+      "Filius wurde ursprünglich an der Universität Siegen entwickelt und steht unter der GPL. Die iPad-Version entsteht mit Erlaubnis der Filius-Entwickler; ihr Quellcode ist ebenfalls offen.",
+    ],
+    factsTitle: "Fakten",
+    facts: [
+      ["Name", "Filius for iPad"],
+      ["Anbieter", "Bitmeadow, Hamburg"],
+      ["Preis", discount ? `${price}; Bildungseinrichtungen ab 20 Lizenzen ${eduPrice}` : price],
+      ["Plattform", "iPad, iPadOS 17 oder neuer"],
+      ["Sprachen", "Deutsch, Englisch, Französisch"],
+      ["Lizenz", "Open Source (GPL)"],
+      ["Datenschutz", "Keine Datenerfassung, kein Konto, offline"],
+    ],
+    imagesTitle: "Bilder",
+    icon: "App-Symbol (PNG, 1024 × 1024)",
+    shotsNote: "Bildschirmfotos (JPEG) in der deutschen Oberfläche:",
+    contactTitle: "Kontakt",
+    contactBody: "Anfragen, Interviews und Testlizenzen:",
+    schools: "Informationen für Schulen",
+  },
+  en: {
+    eyebrow: "Press",
+    title: "Press kit",
+    lede: "Text, facts and images for Filius for iPad. Images may be used freely in coverage of the app.",
+    aboutTitle: "About",
+    about: [
+      "Filius is a network simulator widely used in German computer science and vocational IT classes. Filius for iPad brings it to the tablets that many schools now use instead of computer labs.",
+      "Students build networks from computers, switches and routers, assign IP addresses, set up web, DNS and e-mail servers, and follow every packet. Version 2.0 adds a new iPad interface with a layer lens, a data exchange panel and dark mode. Existing Filius projects (.fls) open and stay editable.",
+      "The app collects no data, needs no account and works offline. Schools buy it through Apple School Manager and deploy it with their MDM.",
+      "Filius was originally developed at the University of Siegen and is licensed under the GPL. The iPad version is made with the permission of the Filius developers and is open source too.",
+    ],
+    factsTitle: "Facts",
+    facts: [
+      ["Name", "Filius for iPad"],
+      ["Developer", "Bitmeadow, Hamburg, Germany"],
+      ["Price", discount ? `${price}; ${eduPrice} for 20+ education licences` : price],
+      ["Platform", "iPad, iPadOS 17 or later"],
+      ["Languages", "German, English, French"],
+      ["Licence", "Open source (GPL)"],
+      ["Privacy", "No data collected, no account, offline"],
+    ],
+    imagesTitle: "Images",
+    icon: "App icon (PNG, 1024 × 1024)",
+    shotsNote: "Screenshots (JPEG), English interface:",
+    contactTitle: "Contact",
+    contactBody: "Enquiries, interviews and review licences:",
+    schools: "Information for schools",
+  },
+  fr: {
+    eyebrow: "Presse",
+    title: "Dossier de presse",
+    lede: "Textes, faits et images sur Filius for iPad. Les images peuvent être utilisées librement pour parler de l’app.",
+    aboutTitle: "Présentation",
+    about: [
+      "Filius est un simulateur de réseaux très utilisé en informatique au lycée et en formation professionnelle. Filius for iPad l’apporte sur les tablettes utilisées en classe.",
+      "Les élèves construisent des réseaux avec ordinateurs, switchs et routeurs, attribuent des adresses IP, configurent serveurs web, DNS et e-mail et suivent chaque paquet. La version 2.0 apporte une nouvelle interface iPad avec une loupe par couche, un panneau d’échange de données et le mode sombre. Les projets Filius existants (.fls) restent utilisables.",
+      "L’app ne collecte aucune donnée, ne demande aucun compte et fonctionne hors ligne.",
+      "Filius a été développé à l’origine à l’université de Siegen sous licence GPL. La version iPad est réalisée avec l’accord des auteurs de Filius et son code est également ouvert.",
+    ],
+    factsTitle: "Faits",
+    facts: [
+      ["Nom", "Filius for iPad"],
+      ["Éditeur", "Bitmeadow, Hambourg, Allemagne"],
+      ["Prix", discount ? `${price} ; ${eduPrice} à partir de 20 licences éducation` : price],
+      ["Plateforme", "iPad, iPadOS 17 ou ultérieur"],
+      ["Langues", "allemand, anglais, français"],
+      ["Licence", "Open source (GPL)"],
+      ["Données", "Aucune collecte, aucun compte, hors ligne"],
+    ],
+    imagesTitle: "Images",
+    icon: "Icône de l’app (PNG, 1024 × 1024)",
+    shotsNote: "Captures d’écran (JPEG), interface en français :",
+    contactTitle: "Contact",
+    contactBody: "Demandes, interviews et licences de test :",
+    schools: "Informations pour les écoles",
+  },
+}[locale];
+---
+
+<section class="page-hero press-hero">
+  <div class="shell">
+    <p class="eyebrow">{text.eyebrow}</p>
+    <h1>{text.title}</h1>
+    <p class="lede">{text.lede}</p>
+  </div>
+</section>
+
+<section class="section press-section">
+  <div class="shell press-grid">
+    <article class="content-card">
+      <h2>{text.aboutTitle}</h2>
+      {text.about.map((paragraph) => <p>{paragraph}</p>)}
+    </article>
+    <article class="content-card">
+      <h2>{text.factsTitle}</h2>
+      <dl>{text.facts.map(([term, value]) => <><dt>{term}</dt><dd>{value}</dd></>)}</dl>
+    </article>
+  </div>
+</section>
+
+<section class="section press-images">
+  <div class="shell">
+    <h2>{text.imagesTitle}</h2>
+    <p><a href="/assets/filiuspad-icon.png" download>{text.icon}</a></p>
+    <p>{text.shotsNote}</p>
+    <ul class="shot-list">
+      {
+        shots.map((shot) => (
+          <li>
+            <a href={`/docs-assets/v2/${locale}/${shot}.jpg`} download>
+              <img src={`/docs-assets/v2/${locale}/${shot}.jpg`} alt="" loading="lazy" width="240" />
+              <span>{shot}.jpg</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section--compact press-contact">
+  <div class="reading content-card">
+    <h2>{text.contactTitle}</h2>
+    <p>{text.contactBody} <a href={`mailto:${site.pressEmail}`}>{site.pressEmail}</a></p>
+    <p><a href={localizedPath(locale, "schools")}>{text.schools} →</a></p>
+  </div>
+</section>
+
+<style>
+  .press-hero { background: var(--paper); }
+  .press-section { background: var(--canvas); }
+  .press-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1rem; align-items: start; }
+  .press-grid h2, .press-images h2, .press-contact h2 { font-size: 1.6rem; }
+  .press-grid p { color: var(--slate); }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: .45rem 1rem; margin: 0; }
+  dt { font-weight: 750; }
+  dd { margin: 0; color: var(--slate); }
+  .press-images { background: var(--paper); }
+  .shot-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 1rem; padding: 0; list-style: none; }
+  .shot-list a { display: grid; gap: .4rem; text-decoration: none; }
+  .shot-list img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: .6rem; }
+  .press-contact { background: var(--canvas); }
+  @media (max-width: 48rem) { .press-grid { grid-template-columns: 1fr; } }
+</style>

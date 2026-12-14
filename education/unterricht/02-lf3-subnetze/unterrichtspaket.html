@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <title>
+      Unterrichtspaket 2: Lernsituation Steuerbüro Kranich – Filius for iPad
+    </title>
+    <link rel="stylesheet" href="../../schulen/print.css" />
+  </head>
+  <body>
+    <header class="doc">
+      <span class="brand">Filius for iPad · Unterrichtspaket 2</span
+      ><span class="meta"
+        >IT-Berufe, Lernfeld 3 · ca. 8 Unterrichtsstunden · CC BY-SA 4.0</span
+      >
+    </header>
+
+    <h1>Lernsituation: Das Netz für das Steuerbüro Kranich</h1>
+    <p class="lede">
+      Lernfeld 3 „Clients in Netzwerke einbinden“ · Fachinformatik,
+      IT-Systemelektronik, Kaufleute für IT-System-Management und
+      Digitalisierungsmanagement
+    </p>
+
+    <h2>Situation</h2>
+    <p>
+      Das Steuerbüro Kranich (8 Mitarbeitende) zieht um. Euer Ausbildungsbetrieb
+      soll das neue Netz planen. Die Inhaberin, Frau Kranich, wünscht sich, dass
+      der Empfang, die Büros und der Server in getrennten Netzen liegen: „Wenn
+      am Empfang ein Gast sein Notebook einsteckt, soll er nicht einfach auf
+      unsere Mandantendaten kommen.“ Der Provider hat für das interne Netz den
+      Bereich <code>192.168.50.0/24</code> vorgesehen.
+    </p>
+
+    <h2>Auftrag</h2>
+    <ol>
+      <li>
+        Teilt <code>192.168.50.0/24</code> in gleich große Subnetze auf, sodass
+        jeder der drei Bereiche ein eigenes Netz erhält und ein Subnetz als
+        Reserve bleibt.
+      </li>
+      <li>Erstellt einen Adressplan.</li>
+      <li>
+        Baut das Netz in Filius for iPad nach, konfiguriert alle Geräte und
+        weist die Erreichbarkeit nach.
+      </li>
+      <li>Dokumentiert das Ergebnis als Netzplan (PDF) für die Kundin.</li>
+    </ol>
+
+    <h2>Phase 1: Planen</h2>
+    <div class="task">
+      <b class="n">P1</b> Wie viele Bits müsst ihr für vier Subnetze vom
+      Hostanteil „leihen“? Welche Präfixlänge und welche Subnetzmaske ergibt
+      sich?
+      <div class="write"></div>
+    </div>
+    <div class="task">
+      <b class="n">P2</b> Füllt den Adressplan aus. Die erste nutzbare Adresse
+      jedes Subnetzes erhält der Router.
+      <table>
+        <tr>
+          <th>Subnetz</th>
+          <th>Netzadresse</th>
+          <th>Router (Gateway)</th>
+          <th>Erster/letzter Host</th>
+          <th>Broadcast</th>
+          <th>Hosts</th>
+        </tr>
+        <tr>
+          <td>Empfang</td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>Büro</td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>Server</td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>Reserve</td>
+          <td></td>
+          <td>–</td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+      </table>
+    </div>
+    <div class="task">
+      <b class="n">P3</b> Vergebt Adressen: Empfangs-PC, zwei Büro-PCs, ein
+      Notebook im Büro und den Server „Kanzlei-Server“. Notiert sie im Plan.
+    </div>
+
+    <h2>Phase 2: Durchführen</h2>
+    <div class="task">
+      <b class="n">D1</b> Baut im Modus <b>Entwurf</b> drei Switches (einer je
+      Bereich), die Endgeräte und einen <b>Vermittlungsrechner</b> mit drei
+      Schnittstellen. Verbindet alles mit dem Werkzeug <b>Kabel</b>.
+    </div>
+    <div class="task">
+      <b class="n">D2</b> Konfiguriert über den <b>Inspektor</b> Adresse, Maske
+      und Gateway jedes Geräts und die drei Router-Schnittstellen laut
+      Adressplan.
+    </div>
+    <div class="task">
+      <b class="n">D3</b> Prüft mit der Lupe: <b>L1 Kabel</b> (alle Anschlüsse
+      belegt?) und <b>L3 IP</b> (drei Farben, Router dazwischen?). Haltet
+      Auffälligkeiten fest.
+      <div class="write"></div>
+    </div>
+
+    <h2>Phase 3: Kontrollieren</h2>
+    <div class="task">
+      <b class="n">K1</b> Wechselt zu <b>Simulieren</b>, ladet auf dem
+      Empfangs-PC über die App <b>Software</b> die <b>Befehlszeile</b> und führt
+      ein Testprotokoll:
+      <table>
+        <tr>
+          <th>Von</th>
+          <th>Nach</th>
+          <th>Befehl</th>
+          <th>Erwartet</th>
+          <th>Ergebnis</th>
+        </tr>
+        <tr>
+          <td>Empfang</td>
+          <td>Router (eigenes Netz)</td>
+          <td><code>ping …</code></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>Empfang</td>
+          <td>Büro-PC 1</td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>Büro-Notebook</td>
+          <td>Kanzlei-Server</td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>Büro-PC 2</td>
+          <td>Kanzlei-Server</td>
+          <td><code>traceroute …</code></td>
+          <td></td>
+          <td></td>
+        </tr>
+      </table>
+    </div>
+    <div class="task">
+      <b class="n">K2</b> Öffnet den <b>Datenaustausch</b> eines Büro-PCs nach
+      einem Ping zum Server. Warum steht im Ethernet-Rahmen als Ziel-MAC die
+      Adresse des Routers und nicht die des Servers?
+      <div class="write"></div>
+      <div class="write"></div>
+    </div>
+    <div class="task">
+      <b class="n">K3</b> Fehlersuche: Eure Lehrkraft baut in eure Datei einen
+      Fehler ein (oder ihr tauscht mit einer anderen Gruppe). Findet ihn mit
+      Lupe und Befehlszeile und notiert, wie ihr vorgegangen seid.
+      <div class="write"></div>
+    </div>
+
+    <h2>Phase 4: Dokumentieren und Bewerten</h2>
+    <div class="task">
+      <b class="n">B1</b> Wechselt in den Modus <b>Dokumentieren</b>,
+      beschriftet die drei Bereiche mit Rechtecken und Texten (Netzadresse,
+      Zweck) und exportiert den Netzplan über
+      <b>Mehr › Exportieren › PDF-Dokument</b>.
+    </div>
+    <div class="task">
+      <b class="n">B2</b> Frau Kranich fragt: „Sind die Mandantendaten jetzt
+      sicher, wenn ein Gast am Empfang sein Notebook einsteckt?“ Antwortet ihr
+      in drei Sätzen. Hinweis: Was verhindert der Router allein, was nicht?
+      <div class="write"></div>
+      <div class="write"></div>
+    </div>
+
+    <h1 class="pagebreak" style="font-size: 16pt">Hinweise für Lehrkräfte</h1>
+    <table>
+      <tr>
+        <th style="width: 26%">Lernfeld</th>
+        <td>
+          LF 3 „Clients in Netzwerke einbinden“ (KMK-Rahmenlehrplan IT-Berufe
+          2020, 1. Ausbildungsjahr). Bezug zu Teil 1 der Abschlussprüfung
+          (Subnetting, Netzplan). Anschluss an LF 9 „Netzwerke und Dienste
+          bereitstellen“ möglich.
+        </td>
+      </tr>
+      <tr>
+        <th>Kompetenzen</th>
+        <td>
+          Adressbereiche in Subnetze teilen, Adresspläne erstellen, Clients und
+          Router konfigurieren, Erreichbarkeit systematisch prüfen, Ergebnis
+          kundengerecht dokumentieren.
+        </td>
+      </tr>
+      <tr>
+        <th>Zeit</th>
+        <td>
+          Planen 2 h · Durchführen 2 h · Kontrollieren 2 h ·
+          Dokumentieren/Bewerten 2 h
+        </td>
+      </tr>
+      <tr>
+        <th>Material</th>
+        <td>
+          iPad mit Filius for iPad 2.0 (iPadOS 17+), kein Internet nötig.
+          Gruppen zu zweit.
+        </td>
+      </tr>
+    </table>
+
+    <h2>Lösung Planung</h2>
+    <p>
+      <b>P1:</b> 2 Bits leihen → 4 Subnetze, Präfix <code>/26</code>, Maske
+      <code>255.255.255.192</code>, 62 Hosts je Subnetz.
+    </p>
+    <table>
+      <tr>
+        <th>Subnetz</th>
+        <th>Netzadresse</th>
+        <th>Router</th>
+        <th>Hosts</th>
+        <th>Broadcast</th>
+      </tr>
+      <tr>
+        <td>Empfang</td>
+        <td>192.168.50.0/26</td>
+        <td>192.168.50.1</td>
+        <td>.1 – .62</td>
+        <td>192.168.50.63</td>
+      </tr>
+      <tr>
+        <td>Büro</td>
+        <td>192.168.50.64/26</td>
+        <td>192.168.50.65</td>
+        <td>.65 – .126</td>
+        <td>192.168.50.127</td>
+      </tr>
+      <tr>
+        <td>Server</td>
+        <td>192.168.50.128/26</td>
+        <td>192.168.50.129</td>
+        <td>.129 – .190</td>
+        <td>192.168.50.191</td>
+      </tr>
+      <tr>
+        <td>Reserve</td>
+        <td>192.168.50.192/26</td>
+        <td>–</td>
+        <td>.193 – .254</td>
+        <td>192.168.50.255</td>
+      </tr>
+    </table>
+    <p>
+      <b>P3 (Beispiel):</b> Empfang 192.168.50.10 · Büro-PC 1 192.168.50.70 ·
+      Büro-PC 2 192.168.50.71 · Büro-Notebook 192.168.50.80 · Kanzlei-Server
+      192.168.50.130. Gateway jeweils die Router-Adresse des eigenen Subnetzes.
+    </p>
+
+    <h2>Lösung Kontrolle</h2>
+    <ul>
+      <li>
+        <b>K1:</b> Alle Pings erfolgreich. <code>traceroute</code> zeigt einen
+        Zwischenschritt (192.168.50.65) vor dem Server.
+      </li>
+      <li>
+        <b>K2:</b> Der Server liegt in einem anderen Subnetz. Der PC erkennt das
+        mithilfe der Maske und schickt den Rahmen an sein Gateway; die
+        IP-Zieladresse bleibt die des Servers. Davor ist im Datenaustausch die
+        ARP-Anfrage nach der Router-MAC sichtbar.
+      </li>
+      <li>
+        <b>K3, geeignete Fehler zum Einbauen:</b> falsche Maske
+        <code>/24</code> an einem Büro-PC; Gateway aus dem falschen Subnetz;
+        Router-Schnittstelle mit Adresse aus dem Reservenetz; ein Kabel am
+        falschen Switch.
+      </li>
+      <li>
+        <b>B2:</b> Getrennte Subnetze ordnen das Netz und begrenzen Broadcasts,
+        aber der Router leitet ohne weitere Regeln alle Pakete weiter. Für
+        echten Schutz braucht es Firewall-Regeln am Router bzw. an den Servern
+        (in Filius: persönliche Firewall auf dem Kanzlei-Server) oder ein
+        getrenntes Gästenetz ohne Weiterleitung.
+      </li>
+    </ul>
+
+    <h2>Erweiterung (LF 9)</h2>
+    <ul>
+      <li>
+        DHCP-Server im Büronetz statt fester Adressen (Router-Adresse als
+        Gateway, Bereich .90–.120).
+      </li>
+      <li>
+        Persönliche Firewall auf dem Kanzlei-Server: nur Verkehr aus dem
+        Büronetz erlauben, Test vom Empfang aus.
+      </li>
+    </ul>
+
+    <footer class="doc">
+      Filius for iPad · filius.app/material · Dieses Material steht unter CC
+      BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0/deed.de). Namensnennung:
+      Bitmeadow / Filius for iPad. Firma, Personen und Adressen sind ausgedacht.
+    </footer>
+  </body>
+</html>

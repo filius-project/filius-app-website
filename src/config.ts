@@ -1,6 +1,6 @@
 export type Locale = "de" | "en" | "fr";
 export type NavKey =
-  "overview" | "quickstart" | "docs" | "news" | "faq" | "support";
+  "overview" | "quickstart" | "docs" | "schools" | "news" | "faq" | "support";
 
 export const locales: Locale[] = ["de", "en", "fr"];
 export const defaultLocale: Locale = "de";
@@ -54,8 +54,17 @@ export const site = {
   appStore: {
     status: "coming-soon" as "coming-soon" | "available",
     url: "",
-    appId: "",
+    appId: "6846769928",
   },
+  pricing: {
+    // Store price per licence, and whether the 50% Apple School Manager
+    // discount for 20+ licences is switched on in App Store Connect.
+    price: { de: "4,99 €", en: "€4.99", fr: "4,99 €" },
+    educationPrice: { de: "2,49 €", en: "€2.49", fr: "2,49 €" },
+    educationDiscount: true,
+  },
+  bundleId: "com.filius.pad",
+  pressEmail: "info@bitmeadow.de",
   source: {
     appUrl: "https://github.com/filius-project/filius-ipad",
     javaUrl: "https://gitlab.com/filius1/filius",

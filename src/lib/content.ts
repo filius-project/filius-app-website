@@ -93,6 +93,7 @@ export const copy: Record<Locale, SiteCopy> = {
       overview: "Überblick",
       quickstart: "Schnellstart",
       docs: "Dokumentation",
+      schools: "Schulen",
       news: "Neuigkeiten",
       faq: "FAQ",
       support: "Support",
@@ -241,17 +242,31 @@ export const copy: Record<Locale, SiteCopy> = {
         {
           question: "Ist Filius on iPad die Desktop-Version von FILIUS?",
           answer:
-            "Nein. Filius on iPad ist eine eigenständige iPad-Implementierung mit kompatiblen Projektabläufen. Die genaue Beziehung und Attribution werden vor Veröffentlichung rechtlich freigegeben.",
+            "Nein. Filius on iPad ist eine eigenständige iPad-Implementierung mit kompatiblen Projektabläufen. Sie entsteht mit Erlaubnis der FILIUS-Entwickler, wird aber nicht vom ursprünglichen FILIUS-Projekt herausgegeben oder betreut.",
         },
         {
           question: "Welche Geräte werden unterstützt?",
-          answer:
-            "Die aktuelle Konfiguration zielt auf iPads mit iPadOS 17 oder neuer. Die finale App-Store-Angabe muss mit dem veröffentlichten Build übereinstimmen.",
+          answer: "Alle iPads mit iPadOS 17 oder neuer.",
         },
         {
           question: "Kann ich .fls-Dateien öffnen und speichern?",
           answer:
             "Ja. Bekannte Inhalte können importiert, bearbeitet und wieder gespeichert werden. Für unbekannte Desktop-Inhalte gilt ein begrenzter Erhaltungsvertrag.",
+        },
+        {
+          question: "Was kostet die App, und gibt es einen Schulpreis?",
+          answer:
+            "4,99 € je Lizenz, ohne Abo und ohne In-App-Käufe. Bildungseinrichtungen zahlen in Apple School Manager ab 20 Lizenzen 2,49 € je Lizenz. Details stehen unter „Für Schulen“.",
+        },
+        {
+          question: "Braucht jedes Kind eine Apple-ID?",
+          answer:
+            "Nein. Die Schule kauft Lizenzen in Apple School Manager und weist sie per MDM den Geräten zu. Die App braucht kein Konto und läuft offline.",
+        },
+        {
+          question: "Funktionieren meine alten Arbeitsblätter noch?",
+          answer:
+            "Ja. Vorhandene .fls-Projekte lassen sich öffnen. Zeigen Ihre Arbeitsblätter die Bildschirme der früheren Oberfläche, schalten Sie Einstellungen › Darstellung › Klassisches Layout ein.",
         },
         {
           question: "Welche Desktop-Funktionen fehlen?",
@@ -266,7 +281,7 @@ export const copy: Record<Locale, SiteCopy> = {
         {
           question: "Werden Daten gesammelt?",
           answer:
-            "Optionale, selbst gehostete Reichweitenmessung wird erst nach ausdrücklicher Zustimmung geladen. Ablehnen ist gleichwertig möglich; Werbung und seitenübergreifende Profile sind nicht vorgesehen.",
+            "Die App sammelt keine Daten, braucht kein Konto und baut keine Verbindungen zu Servern auf. Auf dieser Website wird eine optionale, selbst gehostete Reichweitenmessung erst nach ausdrücklicher Zustimmung geladen. Ablehnen ist gleichwertig möglich; Werbung und seitenübergreifende Profile sind nicht vorgesehen.",
         },
         {
           question: "Wie verteile ich ein Projekt an Lernende?",
@@ -388,6 +403,7 @@ export const copy: Record<Locale, SiteCopy> = {
       overview: "Overview",
       quickstart: "Quick start",
       docs: "Documentation",
+      schools: "For schools",
       news: "News",
       faq: "FAQ",
       support: "Support",
@@ -537,13 +553,22 @@ export const copy: Record<Locale, SiteCopy> = {
         },
         {
           question: "Which devices are supported?",
-          answer:
-            "The current target is iPad with iPadOS 17 or later. The final App Store listing must match the shipped build.",
+          answer: "Any iPad running iPadOS 17 or later.",
         },
         {
           question: "Can it open and save .fls projects?",
           answer:
             "Yes. Known content can be edited and resaved; unknown desktop content follows a bounded preservation contract.",
+        },
+        {
+          question: "What does it cost, and is there a school price?",
+          answer:
+            "€4.99 per licence, with no subscription or in-app purchases. Education institutions pay €2.49 per licence for 20 or more in Apple School Manager. See “For schools”.",
+        },
+        {
+          question: "Does every student need an Apple Account?",
+          answer:
+            "No. The school buys licences in Apple School Manager and assigns them to devices with its MDM. The app needs no account and runs offline.",
         },
         {
           question: "Which desktop features are unavailable?",
@@ -558,7 +583,7 @@ export const copy: Record<Locale, SiteCopy> = {
         {
           question: "Does it collect data?",
           answer:
-            "Optional self-hosted audience measurement loads only after explicit consent. Rejecting is equally available; advertising and cross-site profiles are not used.",
+            "The app collects no data, needs no account and connects to no servers. On this website, optional self-hosted audience measurement loads only after explicit consent. Rejecting is equally available; advertising and cross-site profiles are not used.",
         },
         {
           question: "How can teachers share projects?",
@@ -680,6 +705,7 @@ export const copy: Record<Locale, SiteCopy> = {
       overview: "Aperçu",
       quickstart: "Démarrage",
       docs: "Documentation",
+      schools: "Écoles",
       news: "Actualités",
       faq: "FAQ",
       support: "Assistance",
@@ -830,13 +856,22 @@ export const copy: Record<Locale, SiteCopy> = {
         },
         {
           question: "Quels appareils sont pris en charge ?",
-          answer:
-            "La cible actuelle est l’iPad avec iPadOS 17 ou ultérieur. La fiche App Store finale doit correspondre au build publié.",
+          answer: "Tout iPad sous iPadOS 17 ou ultérieur.",
         },
         {
           question: "Puis-je ouvrir et enregistrer des fichiers .fls ?",
           answer:
             "Oui. Les contenus connus sont modifiables ; les contenus inconnus suivent un contrat de conservation limité.",
+        },
+        {
+          question: "Combien coûte l’app ? Existe-t-il un tarif scolaire ?",
+          answer:
+            "4,99 € par licence, sans abonnement ni achat intégré. Les établissements paient 2,49 € par licence à partir de 20 licences dans Apple School Manager. Voir « Écoles ».",
+        },
+        {
+          question: "Chaque élève a-t-il besoin d’un compte Apple ?",
+          answer:
+            "Non. L’établissement achète les licences dans Apple School Manager et les attribue aux appareils via son MDM. L’app ne demande aucun compte et fonctionne hors ligne.",
         },
         {
           question: "Quelles fonctions de bureau manquent ?",
@@ -851,7 +886,7 @@ export const copy: Record<Locale, SiteCopy> = {
         {
           question: "Des données sont-elles collectées ?",
           answer:
-            "La mesure d’audience auto-hébergée facultative n’est chargée qu’après consentement explicite. Le refus est proposé de façon équivalente ; il n’y a ni publicité ni profil intersites.",
+            "L’app ne collecte aucune donnée, ne demande aucun compte et ne se connecte à aucun serveur. Sur ce site, la mesure d’audience auto-hébergée facultative n’est chargée qu’après consentement explicite. Le refus est proposé de façon équivalente ; il n’y a ni publicité ni profil intersites.",
         },
         {
           question: "Comment partager un projet en classe ?",
