@@ -41,6 +41,11 @@ const imageUrl = new URL(image, site.origin);
     <meta name="theme-color" content="#17203f" />
     <meta name="color-scheme" content="light" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {
+      site.appStore.status === "available" && site.appStore.appId && (
+        <meta name="apple-itunes-app" content={`app-id=${site.appStore.appId}`} />
+      )
+    }
     <link rel="canonical" href={canonical} />
     {
       locales.map((target) => (

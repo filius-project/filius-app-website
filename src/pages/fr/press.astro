@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PressPage from '../../components/PressPage.astro';
+const locale = 'fr' as const;
+---
+<BaseLayout locale={locale} title="Presse – Filius on iPad" description="Texte, faits et images sur Filius on iPad." active="schools">
+  <PressPage locale={locale} />
+</BaseLayout>

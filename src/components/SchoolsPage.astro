@@ -1,0 +1,217 @@
+---
+import { localizedPath, site } from "../config";
+import type { Locale } from "../config";
+import AppStoreBadge from "./AppStoreBadge.astro";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const price = site.pricing.price[locale];
+const eduPrice = site.pricing.educationPrice[locale];
+const discount = site.pricing.educationDiscount;
+const privacyPdf = "/downloads/filius-ipad-datenschutz-infoblatt.pdf";
+
+const text = {
+  de: {
+    eyebrow: "Für Schulen",
+    title: "Filius auf den iPads Ihrer Schule",
+    lede: "Netzwerke bauen, adressieren und jedem Paket folgen, auf den Tablets, die schon im Klassenraum liegen. Vorhandene Filius-Projekte (.fls) und Arbeitsblätter funktionieren weiter.",
+    priceTitle: "Preis",
+    priceBody: discount
+      ? `${price} je Lizenz. Bildungseinrichtungen zahlen in Apple School Manager ab 20 Lizenzen ${eduPrice} je Lizenz. Keine Abos, keine In-App-Käufe.`
+      : `${price} je Lizenz. Keine Abos, keine In-App-Käufe.`,
+    buyTitle: "So kommt Filius auf Ihre iPads",
+    buySteps: [
+      "In Apple School Manager unter „Apps und Bücher“ nach „Filius for iPad“ suchen.",
+      "Die benötigte Zahl an Lizenzen kaufen, zum Beispiel mit VPP-Guthaben vom Bildungshändler.",
+      "Die Lizenzen im MDM (zum Beispiel Jamf School, Relution, IServ, Intune) gerätebasiert zuweisen.",
+      "Fertig. Auf den Schüler-iPads ist keine Apple-ID nötig, und die App läuft ohne Internet.",
+    ],
+    privacyTitle: "Datenschutz",
+    privacyPoints: [
+      "Keine personenbezogenen Daten, kein Konto, keine Anmeldung",
+      "Keine Verbindung zu Servern, keine Werbung, keine Analyse- oder Fremd-SDKs",
+      "Projektdateien bleiben lokal oder im Speicher, den die Schule wählt",
+      "Kein Vertrag zur Auftragsverarbeitung nötig",
+      "Quellcode offen (GPL)",
+    ],
+    privacyDownload: "Datenschutz-Infoblatt (PDF, 1 Seite)",
+    curriculumTitle: "Wo Filius in den Lehrplan passt",
+    curriculumHead: ["Schulform", "Themen", "Material"],
+    curriculum: [
+      ["Gymnasium, Oberstufe Informatik", "Rechnernetze, IP-Adressen, Routing, DNS, Client-Server, Schichtenmodell", "Unterrichtspaket 1"],
+      ["Sekundarstufe I, Wahlpflicht Informatik", "Wie funktioniert das Internet? Adressen, Switch und Router", "Unterrichtspaket 1, Teil A–C"],
+      ["Berufsschule, IT-Berufe, Lernfeld 3", "Clients in Netzwerke einbinden, Subnetting, Adresspläne, Fehlersuche", "Unterrichtspaket 2"],
+      ["Berufsschule, IT-Berufe, Lernfeld 9", "DHCP, DNS, Firewall, NAT, Dienste bereitstellen", "Erweiterung von Paket 2"],
+    ],
+    materialLink: "Zum kostenlosen Unterrichtsmaterial",
+    adminTitle: "Für die Schul-IT",
+    adminPoints: [
+      `iPadOS 17 oder neuer · Bundle-ID ${site.bundleId}`,
+      "Keine Berechtigungsabfragen für Kamera, Mikrofon, Standort, Kontakte oder Fotos",
+      "Funktioniert vollständig offline",
+      "Projektdateien (.fls) über die Dateien-App, AirDrop oder die Lernplattform verteilen",
+      "Einstellungen › Darstellung › Klassisches Layout zeigt die Oberfläche von Version 1.0 für ältere Arbeitsblätter",
+    ],
+    contactTitle: "Fragen zu Einsatz, Fortbildung oder Material?",
+    contactBody: "Schreiben Sie an",
+    pressLink: "Presse",
+  },
+  en: {
+    eyebrow: "For schools",
+    title: "Filius on your school's iPads",
+    lede: "Build networks, assign addresses and follow every packet on the tablets already in the classroom. Existing Filius projects (.fls) and worksheets keep working.",
+    priceTitle: "Price",
+    priceBody: discount
+      ? `${price} per licence. Education institutions pay ${eduPrice} per licence for 20 or more in Apple School Manager. No subscriptions, no in-app purchases.`
+      : `${price} per licence. No subscriptions, no in-app purchases.`,
+    buyTitle: "How to get Filius onto your iPads",
+    buySteps: [
+      "In Apple School Manager, search Apps and Books for “Filius for iPad”.",
+      "Buy the number of licences you need.",
+      "Assign the licences to devices in your MDM (for example Jamf School, Mosyle, Intune).",
+      "Done. Student iPads need no Apple Account, and the app runs without internet.",
+    ],
+    privacyTitle: "Privacy",
+    privacyPoints: [
+      "No personal data, no account, no sign-in",
+      "No server connections, no ads, no analytics or third-party SDKs",
+      "Project files stay on the device or in storage the school chooses",
+      "Open source (GPL)",
+    ],
+    privacyDownload: "Privacy sheet for schools (PDF, German)",
+    curriculumTitle: "Where Filius fits",
+    curriculumHead: ["Level", "Topics", "Material"],
+    curriculum: [
+      ["Upper secondary computer science", "Networks, IP addressing, routing, DNS, client-server, layer model", "Lesson pack 1 (German)"],
+      ["Vocational IT training", "Integrating clients, subnetting, address plans, troubleshooting", "Lesson pack 2 (German)"],
+    ],
+    materialLink: "Free teaching material",
+    adminTitle: "For school IT",
+    adminPoints: [
+      `iPadOS 17 or later · bundle ID ${site.bundleId}`,
+      "No permission prompts for camera, microphone, location, contacts or photos",
+      "Works fully offline",
+      "Share project files (.fls) through Files, AirDrop or your learning platform",
+      "Settings › Appearance › Classic layout shows the version 1.0 interface for older worksheets",
+    ],
+    contactTitle: "Questions about deployment, training or material?",
+    contactBody: "Write to",
+    pressLink: "Press",
+  },
+  fr: {
+    eyebrow: "Écoles",
+    title: "Filius sur les iPad de votre établissement",
+    lede: "Construire des réseaux, attribuer des adresses et suivre chaque paquet sur les tablettes déjà présentes en classe. Les projets Filius existants (.fls) restent utilisables.",
+    priceTitle: "Prix",
+    priceBody: discount
+      ? `${price} par licence. Les établissements d’enseignement paient ${eduPrice} par licence à partir de 20 licences dans Apple School Manager. Ni abonnement, ni achat intégré.`
+      : `${price} par licence. Ni abonnement, ni achat intégré.`,
+    buyTitle: "Installer Filius sur vos iPad",
+    buySteps: [
+      "Dans Apple School Manager, rechercher « Filius for iPad » dans Apps et livres.",
+      "Acheter le nombre de licences nécessaire.",
+      "Attribuer les licences aux appareils dans votre MDM.",
+      "C’est tout. Les iPad des élèves n’ont pas besoin de compte Apple et l’app fonctionne sans Internet.",
+    ],
+    privacyTitle: "Protection des données",
+    privacyPoints: [
+      "Aucune donnée personnelle, aucun compte",
+      "Aucune connexion à un serveur, ni publicité, ni outil d’analyse",
+      "Les fichiers de projet restent sur l’appareil ou dans le stockage choisi par l’établissement",
+      "Code source ouvert (GPL)",
+    ],
+    privacyDownload: "Fiche protection des données (PDF, en allemand)",
+    curriculumTitle: "Où Filius s’intègre",
+    curriculumHead: ["Niveau", "Thèmes", "Matériel"],
+    curriculum: [
+      ["Lycée, NSI et SNT", "Réseaux, adressage IP, routage, DNS, client-serveur", "Séquence 1 (en allemand)"],
+      ["Formation professionnelle en informatique", "Intégration de postes, sous-réseaux, plan d’adressage, dépannage", "Séquence 2 (en allemand)"],
+    ],
+    materialLink: "Matériel pédagogique gratuit",
+    adminTitle: "Pour l’équipe informatique",
+    adminPoints: [
+      `iPadOS 17 ou ultérieur · identifiant ${site.bundleId}`,
+      "Aucune demande d’accès à la caméra, au micro, à la localisation, aux contacts ou aux photos",
+      "Fonctionne entièrement hors ligne",
+      "Partager les projets (.fls) via Fichiers, AirDrop ou l’ENT",
+      "Réglages › Apparence › Disposition classique affiche l’interface de la version 1.0",
+    ],
+    contactTitle: "Des questions sur le déploiement, la formation ou le matériel ?",
+    contactBody: "Écrivez à",
+    pressLink: "Presse",
+  },
+}[locale];
+---
+
+<section class="page-hero schools-hero">
+  <div class="shell">
+    <p class="eyebrow">{text.eyebrow}</p>
+    <h1>{text.title}</h1>
+    <p class="lede">{text.lede}</p>
+    <div class="button-row">
+      <AppStoreBadge locale={locale} />
+      <a class="button button--secondary" href={localizedPath(locale, "material")}>{text.materialLink}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section schools-section">
+  <div class="shell schools-grid">
+    <article class="content-card">
+      <h2>{text.priceTitle}</h2>
+      <p>{text.priceBody}</p>
+    </article>
+    <article class="content-card">
+      <h2>{text.buyTitle}</h2>
+      <ol>{text.buySteps.map((step) => <li>{step}</li>)}</ol>
+    </article>
+    <article class="content-card">
+      <h2>{text.privacyTitle}</h2>
+      <ul>{text.privacyPoints.map((point) => <li>{point}</li>)}</ul>
+      <a class="button button--primary" href={privacyPdf} download data-umami-event="school-privacy-pdf">{text.privacyDownload}</a>
+    </article>
+    <article class="content-card">
+      <h2>{text.adminTitle}</h2>
+      <ul>{text.adminPoints.map((point) => <li>{point}</li>)}</ul>
+    </article>
+  </div>
+</section>
+
+<section class="section schools-curriculum">
+  <div class="shell">
+    <h2>{text.curriculumTitle}</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>{text.curriculumHead.map((head) => <th scope="col">{head}</th>)}</tr></thead>
+        <tbody>{text.curriculum.map((row) => <tr>{row.map((cell) => <td>{cell}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+    <p><a href={localizedPath(locale, "material")}>{text.materialLink} →</a></p>
+  </div>
+</section>
+
+<section class="section--compact schools-contact">
+  <div class="reading content-card">
+    <h2>{text.contactTitle}</h2>
+    <p>{text.contactBody} <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> · <a href={localizedPath(locale, "press")}>{text.pressLink}</a></p>
+  </div>
+</section>
+
+<style>
+  .schools-hero { background: var(--paper); }
+  .schools-hero .button-row { margin-top: 1.5rem; align-items: center; }
+  .schools-section { background: var(--canvas); }
+  .schools-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .schools-grid h2, .schools-curriculum h2, .schools-contact h2 { font-size: 1.6rem; }
+  .schools-grid ol, .schools-grid ul { padding-left: 1.2rem; display: grid; gap: .45rem; color: var(--slate); }
+  .schools-grid .button { margin-top: .6rem; }
+  .schools-curriculum { background: var(--paper); }
+  .table-wrap { overflow-x: auto; }
+  .schools-curriculum table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+  .schools-curriculum th, .schools-curriculum td { padding: .7rem .8rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .schools-curriculum th { font-family: var(--font-display); }
+  .schools-contact { background: var(--canvas); }
+  @media (max-width: 48rem) { .schools-grid { grid-template-columns: 1fr; } }
+</style>

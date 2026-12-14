@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MaterialPage from '../../components/MaterialPage.astro';
+const locale = 'fr' as const;
+---
+<BaseLayout locale={locale} title="Matériel pédagogique – Filius on iPad" description="Fiches gratuites avec solutions pour Filius on iPad, CC BY-SA." active="schools">
+  <MaterialPage locale={locale} />
+</BaseLayout>

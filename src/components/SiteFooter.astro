@@ -21,6 +21,19 @@ const c = copy[locale];
         <h2>{c.nav.docs}</h2>
         <a href={localizedPath(locale, "quickstart")}>{c.nav.quickstart}</a>
         <a href={localizedPath(locale, "docs")}>{c.nav.docs}</a>
+        <a href={localizedPath(locale, "schools")}>{c.nav.schools}</a>
+        <a href={localizedPath(locale, "material")}
+          >{
+            locale === "de"
+              ? "Unterrichtsmaterial"
+              : locale === "fr"
+                ? "Matériel pédagogique"
+                : "Teaching material"
+          }</a
+        >
+        <a href={localizedPath(locale, "press")}
+          >{locale === "en" ? "Press" : "Presse"}</a
+        >
         <a href={localizedPath(locale, "news")}>{c.nav.news}</a>
         <a href={localizedPath(locale, "faq")}>{c.nav.faq}</a>
         <a href={localizedPath(locale, "support")}>{c.nav.support}</a>

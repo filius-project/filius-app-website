@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SchoolsPage from '../components/SchoolsPage.astro';
+const locale = 'de' as const;
+---
+<BaseLayout locale={locale} title="Für Schulen – Filius on iPad" description="Preis, Kauf über Apple School Manager, Datenschutz und Lehrplanbezug für Filius on iPad." active="schools">
+  <SchoolsPage locale={locale} />
+</BaseLayout>
