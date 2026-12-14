@@ -11,6 +11,6 @@
     "test": "node --test server.test.mjs poll.test.mjs"
   },
   "dependencies": {
-    "nodemailer": "^10.3.1"
+    "nodemailer": "^10.6.6"
   }
 }
