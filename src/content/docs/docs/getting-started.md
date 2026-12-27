@@ -11,7 +11,7 @@ sidebar:
 - Filius on iPad in einer zum Gerät passenden Version
 - Für die lokalen Simulationen ist kein echtes Labor-Netzwerk erforderlich
 
-Die endgültige Geräte- und Betriebssystemliste muss mit dem veröffentlichten App-Store-Build übereinstimmen.
+Beim ersten Start bietet die App eine kurze Tour an. Sie zeigt an der echten Oberfläche Schritt für Schritt, wie ein kleines Netzwerk entsteht und der erste Ping ankommt. Du kannst sie unter **Einstellungen** jederzeit erneut starten.
 
 ## Projekte
 

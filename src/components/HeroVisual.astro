@@ -9,10 +9,10 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 const screenshot = { de: deHero, en: enHero, fr: frHero }[locale];
 const alt = locale === 'de'
-  ? 'Filius on iPad 2.0 auf einem iPad: ein Netzwerk im Modus „Entwurf“ mit eingeschalteter IP-Lupe'
+  ? 'Filius on iPad 2.1 auf einem iPad: ein Netzwerk im Modus „Entwurf“ mit eingeschalteter IP-Lupe'
   : locale === 'fr'
-    ? 'Filius on iPad 2.0 sur un iPad : un réseau en mode Conception avec la loupe IP activée'
-    : 'Filius on iPad 2.0 on an iPad: a network in Design mode with the IP lens turned on';
+    ? 'Filius on iPad 2.1 sur un iPad : un réseau en mode Conception avec la loupe IP activée'
+    : 'Filius on iPad 2.1 on an iPad: a network in Design mode with the IP lens turned on';
 ---
 <div class="hero-visual" aria-label={alt} role="img">
   <div class="signal-grid" aria-hidden="true"></div>

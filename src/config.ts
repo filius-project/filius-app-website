@@ -52,8 +52,8 @@ export const site = {
   supportEmail: "support@filius.app",
   minimumOS: "iPadOS 17",
   appStore: {
-    status: "coming-soon" as "coming-soon" | "available",
-    url: "",
+    status: "available" as "coming-soon" | "available",
+    url: "https://apps.apple.com/app/id6846769928",
     appId: "6846769928",
   },
   pricing: {

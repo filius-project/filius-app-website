@@ -11,7 +11,7 @@ sidebar:
 - Une version de Filius on iPad compatible
 - Aucun réseau physique de laboratoire n’est nécessaire
 
-La déclaration finale devra correspondre au build publié sur l’App Store.
+Au premier lancement, l’app propose une courte visite guidée. Elle construit pas à pas un petit réseau dans la vraie interface, jusqu’au premier ping. Vous pouvez la relancer à tout moment depuis les **Réglages**.
 
 ## Projets
 

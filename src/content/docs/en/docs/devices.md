@@ -79,7 +79,7 @@ Connect the internal network to `lan0` and the outer network to `wan0`.
 **Port:** `remote0`  
 **Configuration:** Enable both Remote Links and assign the same unique pair ID.
 
-In Filius on iPad 2.0, Remote links pair **inside one project** only. The **Another iPad** connection over the local network is not available yet; see [Compatibility](../compatibility/).
+In Filius on iPad 2.1, Remote links pair **inside one project** only. The **Another iPad** connection over the local network is not available yet; see [Compatibility](../compatibility/).
 
 Status indicators distinguish unpaired, active, ambiguous, and disabled states. Exactly two enabled links with the same pair ID form a pair. No real host-network sockets are opened.
 

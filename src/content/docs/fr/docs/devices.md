@@ -79,7 +79,7 @@ Branchez le réseau interne sur `lan0` et le réseau extérieur sur `wan0`.
 **Port :** `remote0`  
 **Configuration :** Activez les deux Remote Links et donnez-leur le même identifiant de paire unique.
 
-Dans Filius on iPad 2.0, les Remote Links ne s’associent **qu’à l’intérieur d’un même projet**. La connexion **Autre iPad** par le réseau local n’est pas encore disponible ; voir [Compatibilité](../compatibility/).
+Dans Filius on iPad 2.1, les Remote Links ne s’associent **qu’à l’intérieur d’un même projet**. La connexion **Autre iPad** par le réseau local n’est pas encore disponible ; voir [Compatibilité](../compatibility/).
 
 Les états distinguent non appairé, actif, ambigu et désactivé. Exactement deux liens activés avec le même identifiant forment une paire. Aucun socket du vrai réseau hôte n’est ouvert.
 

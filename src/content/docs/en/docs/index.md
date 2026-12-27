@@ -16,17 +16,13 @@ Filius on iPad is a native iPad application for designing, configuring, and simu
 5. Install the clients and services described under [Simulated applications](./applications/).
 6. Check [Compatibility](./compatibility/) before preparing a lesson and use [Troubleshooting](./troubleshooting/) when results differ from expectations.
 
-:::note[Publication status]
-App Store availability will be announced separately. Source repositories, licensing basis, privacy information, and provider details are already documented publicly.
-:::
-
 ## Three-step model
 
 - **Design:** place devices and connect a topology.
 - **Configure:** assign addresses, routes, services, and applications.
 - **Simulate:** generate traffic, follow it in the Data exchange panel, and explain the result.
 
-The app has three matching modes in its top bar: **Design**, **Simulate**, and **Document**. Version 2.0 adds the layer lens, the Data exchange panel with packet envelopes, a Mac-style computer desktop, and the Software app. **Settings › Appearance › Classic layout** keeps the 1.0 interface available.
+The app has three matching modes in its top bar: **Design**, **Simulate**, and **Document**. Version 2 adds the layer lens, the Data exchange panel with packet envelopes, a Mac-style computer desktop, and the Software app. **Settings › Appearance › Classic layout** keeps the 1.0 interface available.
 
 ## Advanced network experiments
 

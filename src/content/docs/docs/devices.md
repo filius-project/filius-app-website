@@ -79,7 +79,7 @@ Achte auf die Seiten: Das interne Netz gehört an `lan0`, das äußere Netz an `
 **Anschluss:** `remote0`  
 **Konfiguration:** Beide Remote Links aktivieren und dieselbe eindeutige Paar-ID vergeben.
 
-In Filius on iPad 2.0 lassen sich Remote Links nur **innerhalb eines Projekts** koppeln. Die Verbindung **Anderes iPad** über das lokale Netz ist noch nicht verfügbar; siehe [Kompatibilität](../compatibility/).
+In Filius on iPad 2.1 lassen sich Remote Links nur **innerhalb eines Projekts** koppeln. Die Verbindung **Anderes iPad** über das lokale Netz ist noch nicht verfügbar; siehe [Kompatibilität](../compatibility/).
 
 Statusanzeigen unterscheiden nicht verbunden, aktiv, mehrdeutig und deaktiviert. Genau zwei aktivierte Links mit derselben Paar-ID bilden ein Paar. Es werden dabei keine echten Host-Netzwerk-Sockets geöffnet.
 
