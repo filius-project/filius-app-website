@@ -11,7 +11,7 @@ sidebar:
 - A Filius on iPad build compatible with the device
 - No physical lab network is required for local simulations
 
-The final support statement must match the published App Store build.
+On first launch the app offers a short tour. It uses the real interface to build a small network step by step, up to the first ping. You can start it again at any time from **Settings**.
 
 ## Projects
 

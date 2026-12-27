@@ -1,13 +1,13 @@
 ---
 title: Oberfläche und Bedienelemente
-description: Die Oberfläche von Version 2.0 mit Leisten, Modi, Arbeitsfläche, Schichtenlupe, Inspektor und Rechneransicht.
+description: Die Oberfläche von Version 2.1 mit Leisten, Modi, Arbeitsfläche, Schichtenlupe, Inspektor und Rechneransicht.
 sidebar:
   order: 3
 ---
 
-Diese Seite erklärt die sichtbaren Elemente von **Filius on iPad 2.0**. Die Bezeichnungen beziehen sich auf ein iPad-Fenster in voller Größe. In Split View oder bei schmalem Fenster stapeln sich die Leisten, und manche Befehle wandern in Menüs.
+Diese Seite erklärt die sichtbaren Elemente von **Filius on iPad 2.1**. Die Bezeichnungen beziehen sich auf ein iPad-Fenster in voller Größe. In Split View oder bei schmalem Fenster stapeln sich die Leisten, und manche Befehle wandern in Menüs.
 
-<img class="doc-screenshot doc-screenshot--portrait" src="/docs-assets/v2/de/ip-lens.jpg" alt="Filius on iPad 2.0 mit Modusumschalter oben, Geräteleiste links und IP-Lupe, die jedes Netz in einer eigenen Farbe zeigt" loading="eager">
+<img class="doc-screenshot doc-screenshot--portrait" src="/docs-assets/v2/de/ip-lens.jpg" alt="Filius on iPad 2.1 mit Modusumschalter oben, Geräteleiste links und IP-Lupe, die jedes Netz in einer eigenen Farbe zeigt" loading="eager">
 
 Jede Schaltfläche trägt unter ihrem Symbol eine Beschriftung, weil es auf dem iPad keine Hover-Hinweise gibt.
 
@@ -38,6 +38,8 @@ Die obere Leiste schwebt über der Arbeitsfläche und hat drei Teile.
 - **Neu**, **Öffnen** und **Speichern**,
 - **Exportieren**: Filius-Projekt (`.fls`), Bild (PNG), PDF-Dokument oder den Detailbericht,
 - den experimentellen Protokoll-Baukasten, wenn er in den Einstellungen aktiviert ist,
+- **Hell oder dunkel**: Automatisch, Hell oder Dunkel,
+- das **Handbuch**, das auch ohne Internet funktioniert,
 - **Einstellungen**, **Hilfe** und **Information**.
 
 ### Simulationstempo
@@ -123,8 +125,14 @@ Während einer Simulation öffnet **Datenaustausch** einen Bereich mit den Paket
 
 Öffne den Datenaustausch nach `ping`-, DNS-, HTTP-, E-Mail- oder Client-Server-Versuchen, um nicht nur das Ergebnis, sondern auch den Weg durch das Netz zu erklären.
 
+## Hilfe in der App
+
+- **Was ist das?** Halte ein Gerät in der Geräteleiste, ein Werkzeug oder die Schichtenlupe gedrückt und wähle **Was ist das?**. Du bekommst eine kurze Erklärung mit einem Link zur passenden Stelle im Handbuch.
+- **Handbuch:** Diese Dokumentation ist in der App enthalten und braucht kein Internet. Öffne sie über **Mehr › Handbuch**.
+- **Tour:** Die Einführung führt an der echten Oberfläche vom ersten Rechner bis zum Ping, zum Datenaustausch und zur Schichtenlupe. Sie läuft in einem Übungsprojekt, dein eigenes Projekt bleibt unverändert. **Für mich erledigen** führt einen Schritt automatisch aus. Unter **Einstellungen** startest du sie erneut.
+
 ## Darstellung und klassisches Layout
 
-Filius on iPad folgt der hellen oder dunklen Darstellung des iPads und den Textgrößen von Dynamic Type.
+Filius on iPad folgt der hellen oder dunklen Darstellung des iPads und den Textgrößen von Dynamic Type. Unter **Mehr › Hell oder dunkel** oder **Einstellungen › Darstellung** legst du die App fest auf Hell oder Dunkel. Das klassische Layout ist immer hell.
 
 **Einstellungen › Darstellung › Klassisches Layout** holt die Oberfläche von Version 1.0 mit Menüleiste und Gerätepalette links zurück. Das hilft Klassen, deren Arbeitsblätter die alten Bildschirme zeigen. Projekte ändern sich dadurch nicht; du kannst jederzeit zurückwechseln.

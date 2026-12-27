@@ -19,11 +19,11 @@ Filius on iPad traite le format de projet FILIUS comme un contrat de compatibili
 
 Un contenu JavaBean/XML inconnu peut rester dans le projet sans être exécutable sur l’iPad.
 
-## Remote Link dans la version 2.0
+## Remote Link dans la version 2.1
 
 Vous pouvez placer des Remote Links et en associer deux **à l’intérieur d’un même projet** (**Dans ce projet**). Cela relie deux parties d’un schéma dessinées séparément.
 
-La connexion **Autre iPad**, qui relie les simulations de deux iPad par le réseau local, n’est pas active dans la version 2.0. Un projet qui contient déjà une telle configuration la conserve, mais le lien reste inactif et l’inspecteur propose de passer à **Dans ce projet**.
+La connexion **Autre iPad**, qui relie les simulations de deux iPad par le réseau local, n’est pas active dans la version 2.1. Un projet qui contient déjà une telle configuration la conserve, mais le lien reste inactif et l’inspecteur propose de passer à **Dans ce projet**.
 
 L’implémentation LAN existe et dispose de tests automatisés. Son acceptation finale exige encore deux iPad physiques sur le même réseau local, avec l’autorisation Réseau local d’iPadOS, la découverte automatique, la saisie manuelle d’adresse, la reconnexion et un scénario réaliste en classe.
 

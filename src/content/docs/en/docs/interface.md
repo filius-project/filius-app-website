@@ -1,13 +1,13 @@
 ---
 title: Interface and controls
-description: The 2.0 interface explained, with its toolbars, modes, canvas, layer lens, inspector, and computer view.
+description: The 2.1 interface explained, with its toolbars, modes, canvas, layer lens, inspector, and computer view.
 sidebar:
   order: 3
 ---
 
-This page explains the visible elements of **Filius on iPad 2.0**. Names refer to a full-screen iPad window. In Split View or a narrow window, the bars stack and some commands move into menus.
+This page explains the visible elements of **Filius on iPad 2.1**. Names refer to a full-screen iPad window. In Split View or a narrow window, the bars stack and some commands move into menus.
 
-<img class="doc-screenshot doc-screenshot--portrait" src="/docs-assets/v2/en/ip-lens.jpg" alt="Filius on iPad 2.0 with the mode switcher at the top, the device sidebar on the left, and the IP lens shading each network in its own colour" loading="eager">
+<img class="doc-screenshot doc-screenshot--portrait" src="/docs-assets/v2/en/ip-lens.jpg" alt="Filius on iPad 2.1 with the mode switcher at the top, the device sidebar on the left, and the IP lens shading each network in its own colour" loading="eager">
 
 Every button has a text label under its icon, because an iPad has no hover tooltips.
 
@@ -38,6 +38,8 @@ The top bar floats above the canvas. It has three parts.
 - **New**, **Open**, and **Save**,
 - **Export**: the Filius project (`.fls`), an image (PNG), a PDF document, or the detailed report,
 - the experimental protocol application builder, if it is enabled in Settings,
+- **Light or dark**: Automatic, Light, or Dark,
+- the **Handbook**, which works without internet,
 - **Settings**, **Help**, and **Information**.
 
 ### Simulation speed
@@ -123,8 +125,14 @@ During a simulation, **Data exchange** opens a panel with the packets of one dev
 
 Open the panel after `ping`, DNS, HTTP, email, or client/server experiments to explain not just the result but also the route through the network.
 
+## Help inside the app
+
+- **What is this?** Touch and hold a device in the sidebar, a tool, or the layer lens and choose **What is this?**. You get a short explanation with a link to the right part of the handbook.
+- **Handbook:** this documentation ships inside the app and needs no internet. Open it from **More › Handbook**.
+- **Tour:** the introduction uses the real interface and leads from the first computer to a ping, the Data exchange panel, and the layer lens. It runs in a practice project, so your own project stays as it is. **Do it for me** performs a step for you. Start it again from **Settings**.
+
 ## Appearance and Classic layout
 
-Filius on iPad follows the iPad’s light or dark appearance and Dynamic Type text sizes.
+Filius on iPad follows the iPad’s light or dark appearance and Dynamic Type text sizes. To keep the app light or dark, use **More › Light or dark** or **Settings › Appearance**. The classic layout is always light.
 
 **Settings › Appearance › Classic layout** brings back the interface of version 1.0, with the menu bar and the device palette on the left. This helps classes whose worksheets show the old screens. Projects are not affected; you can switch back at any time.
